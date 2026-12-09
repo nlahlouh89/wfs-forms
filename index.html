@@ -1275,7 +1275,7 @@ async function submitAll() {
     if (!builtFiles) builtFiles = await buildFiles(function (t) { $('#progress').textContent = t; });
     var d = builtFiles.d, files = builtFiles.files;
     $('#progress').textContent = 'Sending to HR...';
-    var info = { last: d.person.last, first: d.person.first, email: d.person.email, position: d.app.position || '', type: 'New employee (online)', typedName: d.sign.typedName, userAgent: navigator.userAgent };
+    var info = { last: d.person.last, first: d.person.first, email: d.person.email, position: d.app.position || '', type: 'New employee (online)', state: (d.job && d.job.state) || '', typedName: d.sign.typedName, userAgent: navigator.userAgent };
     var pk = await server('startPacket', info);
     var saved = [];
     for (var i = 0; i < files.length; i++) {
