@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex">
+<script>window.WFS_API = 'https://script.google.com/macros/s/AKfycbzE7lw4WBItMUu6rquMG9QPguu1pzF2cYHmBzpqTrsAx2m__8k6EUrAQ_WgNDIirCaB6A/exec';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Solution - New Employee Forms</title>
+<style>
+  :root { --navy:#1f5c8b; --ink:#1d2733; --mute:#5b6775; --line:#d6dde5; --bg:#f4f7fa; --ok:#1d7a46; --err:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); font-size:16px; line-height:1.45; }
+  header { background:var(--navy); color:#fff; padding:14px 20px; }
+  header h1 { margin:0; font-size:19px; letter-spacing:.3px; }
+  header p { margin:2px 0 0; opacity:.85; font-size:14px; }
+  main { max-width:760px; margin:0 auto; padding:18px 14px 90px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  h3 { font-size:16px; margin:18px 0 8px; color:var(--navy); }
+  .hint { color:var(--mute); font-size:14px; margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px 12px; }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:3px; }
+  label .opt { font-weight:400; color:var(--mute); }
+  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=month],input[type=number],input[type=password],select,textarea {
+    width:100%; padding:10px; font-size:16px; border:1px solid #b9c4cf; border-radius:7px; background:#fff; color:var(--ink); }
+  textarea { min-height:70px; resize:vertical; }
+  input:focus,select:focus,textarea:focus { outline:2px solid #8bb7da; border-color:var(--navy); }
+  .q { padding:10px 0; border-top:1px solid #eef1f4; }
+  .q:first-of-type { border-top:0; }
+  .choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .choices label { font-weight:400; display:flex; align-items:center; gap:6px; border:1px solid #c8d1da; border-radius:20px; padding:6px 12px; cursor:pointer; background:#fff; }
+  .choices input { margin:0; width:18px; height:18px; }
+  .choices label:has(input:checked) { border-color:var(--navy); background:#e8f1f9; }
+  .stack label { border-radius:8px; width:100%; }
+  .hidden { display:none !important; }
+  .steps { display:flex; gap:4px; margin:0 0 14px; }
+  .steps span { flex:1; height:6px; border-radius:3px; background:#d3dbe3; }
+  .steps span.done { background:var(--navy); }
+  .stepname { font-size:13px; color:var(--mute); margin-bottom:4px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 14px; }
+  .bar .in { max-width:760px; margin:0 auto; display:flex; gap:10px; justify-content:space-between; }
+  button { font-size:16px; padding:11px 20px; border-radius:8px; border:1px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; font-weight:600; }
+  button.primary { background:var(--navy); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .sub { border:1px dashed #c3cdd7; border-radius:9px; padding:12px; margin-top:10px; }
+  .sub h4 { margin:0 0 8px; font-size:15px; }
+  .err { color:var(--err); font-size:14px; margin-top:8px; }
+  .ok { color:var(--ok); }
+  .notice { background:#fff8e5; border:1px solid #f0d78a; border-radius:8px; padding:10px 12px; font-size:14px; }
+  .sigbox { border:2px dashed #9fb0c1; border-radius:8px; background:#fff; touch-action:none; width:100%; height:170px; display:block; }
+  .agree { display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid var(--line); border-radius:8px; margin:8px 0; font-weight:400; }
+  .agree input { width:20px; height:20px; flex:none; margin-top:2px; }
+  .spinner { width:38px; height:38px; border:4px solid #d3dbe3; border-top-color:var(--navy); border-radius:50%; animation:sp 1s linear infinite; margin:10px auto; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .drop { border:2px dashed #9fb0c1; border-radius:10px; padding:14px; background:#fafcfe; }
+  .drop.over { background:#e8f1f9; border-color:var(--navy); }
+  .files { font-size:14px; color:var(--mute); margin-top:6px; }
+  .money { display:flex; align-items:center; gap:6px; }
+  .money b { font-size:15px; }
+  .doclist { margin:10px 0; border:1px solid #d6dde5; border-radius:8px; padding:8px 12px; background:#fafcfe; }
+  .doclist summary { cursor:pointer; font-weight:600; color:var(--navy); }
+  .doclist ul { margin:4px 0 8px 18px; padding:0; }
+  .upz { margin:6px 0 4px; }
+  .upbtn { display:inline-block; border:2px dashed #9fb3c8; border-radius:8px; padding:10px 14px; cursor:pointer; font-weight:600; color:var(--navy); background:#fff; }
+  .upi { display:flex; align-items:center; gap:10px; margin:0 0 6px; padding:6px; border:1px solid #d6dde5; border-radius:8px; background:#fff; }
+  .upi img { width:56px; height:56px; object-fit:cover; border-radius:4px; }
+  .upi span { flex:1; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pdfic { flex:0 0 56px !important; height:56px; display:flex; align-items:center; justify-content:center; background:#b3261e; color:#fff; border-radius:4px; font-weight:700; }
+  body.ca .payhist { display:none !important; }
+  .req { color:#c62828; font-weight:700; }
+  .reqnote { font-size:13px; color:var(--mute); margin:0 0 6px; }
+  header { position:relative; }
+  .langtog { display:flex; gap:6px; margin-top:8px; }
+  .langtog button { padding:4px 10px; font-size:13px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:14px; }
+  .langtog button.on { background:#fff; color:var(--navy); }
+  .langpick label { font-size:18px; padding:12px 16px; }
+  html:not([lang=es]) .esonly { display:none; }
+  .pvopt { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); }
+  header { background:#fff !important; color:var(--ink) !important; border-bottom:4px solid var(--navy); }
+  header .logo { display:block; height:58px; width:auto; max-width:100%; }
+  header #sub { color:var(--mute); margin:4px 0 0; }
+  .langtog button { color:var(--navy); border-color:var(--navy); }
+  .langtog button.on { background:var(--navy); color:#fff; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header>
+  <img id="logo" class="logo" alt="Workforce Solution LLC">
+  <p id="sub">New employee paperwork</p>
+  <div class="langtog notr"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button></div>
+</header>
+<main>
+  <div class="notice hidden" id="restored" style="margin-bottom:12px">Welcome back! Your answers were saved on this phone, so you can pick up where you left off. <b>For safety, please type your Social Security number, sign again and re-add any document photos.</b> <button type="button" id="startOver" style="margin-left:6px;padding:4px 10px;font-size:14px">Start over</button></div>
+  <div class="stepname" id="stepname"></div>
+  <p class="reqnote"><span class="req">*</span> = required</p>
+  <div class="steps" id="steps"></div>
+  <form id="wiz" novalidate autocomplete="on">
+
+  <!-- STEP: LANGUAGE -->
+  <section class="card step" data-step="lang" data-title="Language">
+    <h2 class="notr">Language / Idioma</h2>
+    <p class="hint notr">Which language do you want to fill out your forms in?<br>¿En qué idioma quiere llenar sus formularios?</p>
+    <div class="choices stack langpick">
+      <label class="notr"><input type="radio" name="lng" data-k="lang" value="en" required>English</label>
+      <label class="notr"><input type="radio" name="lng" data-k="lang" value="es">Español</label></div>
+    <p class="hint notr" style="margin-top:12px">Your forms are always saved in English, the official version. / Sus formularios siempre se guardan en inglés, la versión oficial.</p>
+  </section>
+
+  <!-- STEP: WORK STATE -->
+  <section class="card step" data-step="state" data-title="Work location">
+    <h2>Where are you applying?</h2>
+    <p class="hint">This makes sure you get the right state tax form.</p>
+    <div class="q"><label>Which state will you work in?</label>
+      <div class="choices stack langpick"><label><input type="radio" name="wst" data-k="job.state" value="CA" required>California</label><label><input type="radio" name="wst" data-k="job.state" value="OH">Ohio</label></div></div>
+  </section>
+
+  <!-- STEP: ABOUT YOU -->
+  <section class="card step" data-step="about" data-title="About you">
+    <h2>About you</h2>
+    <p class="hint">You only type this once. It goes on every form. Use your legal name, the way it appears on your Social Security card.</p>
+
+    <div class="grid">
+      <div><label>Legal first name</label><input type="text" data-k="person.first" required autocomplete="given-name"></div>
+      <div><label>Middle name <span class="opt">(optional)</span></label><input type="text" data-k="person.middle" autocomplete="additional-name"></div>
+      <div><label>Legal last name</label><input type="text" data-k="person.last" required autocomplete="family-name"></div>
+      <div><label>Other last names used <span class="opt">(optional, e.g. maiden name)</span></label><input type="text" data-k="person.otherLastNames"></div>
+    </div>
+    <h3>Home address</h3>
+    <div class="grid">
+      <div style="grid-column:1/-1"><label>Street address</label><input type="text" data-k="person.street" required autocomplete="address-line1"></div>
+      <div><label>Apt # <span class="opt">(optional)</span></label><input type="text" data-k="person.apt" autocomplete="address-line2"></div>
+      <div><label>City</label><input type="text" data-k="person.city" required autocomplete="address-level2"></div>
+      <div><label>State</label><select data-k="person.state" required id="stateSel"></select></div>
+      <div><label>ZIP code</label><input type="text" data-k="person.zip" required inputmode="numeric" pattern="\d{5}(-\d{4})?" autocomplete="postal-code"></div>
+    </div>
+    <h3>Contact & ID</h3>
+    <div class="grid">
+      <div><label>Cell phone</label><input type="tel" data-k="person.cellPhone" required autocomplete="tel"></div>
+      <div><label>Home phone <span class="opt">(optional)</span></label><input type="tel" data-k="person.homePhone"></div>
+      <div><label>Work phone <span class="opt">(optional)</span></label><input type="tel" data-k="person.workPhone"></div>
+      <div><label>Email</label><input type="email" data-k="person.email" required autocomplete="email"></div>
+      <div><label>Date of birth</label><input type="date" data-k="person.dob" required></div>
+      <div><label>Social Security number</label><input type="text" data-k="person.ssn" required inputmode="numeric" pattern="\d{3}-?\d{2}-?\d{4}" placeholder="123-45-6789" autocomplete="off"></div>
+    </div>
+  </section>
+
+  <!-- STEP: APPLICATION QUESTIONS -->
+  <section class="card step" data-step="app" data-form="application" data-title="Application">
+    <h2>Employment application</h2>
+    <p class="hint">Answer each question. Extra boxes appear only when they're needed.</p>
+    <div class="q"><label>Have you ever worked under, or used, another name?</label>
+      <div class="choices"><label><input type="radio" name="otherName" data-k="app.otherName" value="yes" required>Yes</label><label><input type="radio" name="otherName" data-k="app.otherName" value="no">No</label></div>
+      <div class="sub hidden" data-show="app.otherName=yes"><label>What name?</label><input type="text" data-k="app.otherNameText"></div></div>
+    <div class="q"><label>Do you know anyone who works at Workforce Solution now?</label>
+      <div class="choices"><label><input type="radio" name="know" data-k="app.knowAnyone" value="yes" required>Yes</label><label><input type="radio" name="know" data-k="app.knowAnyone" value="no">No</label></div>
+      <div class="sub hidden" data-show="app.knowAnyone=yes"><label>Name(s) and department(s)</label><input type="text" data-k="app.knowAnyoneText"></div></div>
+    <div class="q"><label>Have you ever worked for Workforce Solution before?</label>
+      <div class="choices"><label><input type="radio" name="prev" data-k="app.employedBefore" value="yes" required>Yes</label><label><input type="radio" name="prev" data-k="app.employedBefore" value="no">No</label></div>
+      <div class="sub hidden grid" data-show="app.employedBefore=yes">
+        <div><label>When?</label><input type="text" data-k="app.prevWhen"></div>
+        <div><label>Position title</label><input type="text" data-k="app.prevTitle"></div>
+        <div><label>Manager's name</label><input type="text" data-k="app.prevManager"></div></div></div>
+    <div class="q"><label>How did you hear about us? <span class="opt">(pick all that apply)</span></label>
+      <div class="choices">
+        <label><input type="checkbox" data-k="app.referral" value="wfsWebsite">Workforce Solutions website</label>
+        <label><input type="checkbox" data-k="app.referral" value="otherWebsite">Other website</label>
+        <label><input type="checkbox" data-k="app.referral" value="advertisement">Advertisement</label>
+        <label><input type="checkbox" data-k="app.referral" value="employeeReferral">Employee referral</label>
+        <label><input type="checkbox" data-k="app.referral" value="agency">Agency</label>
+        <label><input type="checkbox" data-k="app.referral" value="college">College</label>
+        <label><input type="checkbox" data-k="app.referral" value="self">Self</label>
+        <label><input type="checkbox" data-k="app.referral" value="other">Other</label></div>
+      <div style="margin-top:8px"><label>Who or what referred you? <span class="opt">(optional)</span></label><input type="text" data-k="app.referralSpecify"></div></div>
+    <div class="q"><label>Are you 18 or older?</label>
+      <div class="choices"><label><input type="radio" name="o18" data-k="app.over18" value="yes" required>Yes</label><label><input type="radio" name="o18" data-k="app.over18" value="no">No</label></div></div>
+    <div class="q"><label>If hired, can you show proof of your identity and your right to work in the U.S.?</label>
+      <div class="choices"><label><input type="radio" name="prove" data-k="app.canProve" value="yes" required>Yes</label><label><input type="radio" name="prove" data-k="app.canProve" value="no">No</label></div></div>
+    <div class="q"><label>Do you need any accommodation to take part in interviewing or hiring?</label>
+      <div class="choices"><label><input type="radio" name="acc" data-k="app.accommodation" value="yes" required>Yes</label><label><input type="radio" name="acc" data-k="app.accommodation" value="no">No</label></div>
+      <div class="sub hidden" data-show="app.accommodation=yes"><label>Please describe</label><textarea data-k="app.accommodationText"></textarea></div></div>
+    <div class="q"><label>Are you under any contract or obligation that would stop you from working for us or our affiliates?</label>
+      <div class="choices"><label><input type="radio" name="con" data-k="app.contract" value="yes" required>Yes</label><label><input type="radio" name="con" data-k="app.contract" value="no">No</label></div>
+      <div class="sub hidden" data-show="app.contract=yes"><label>Please describe <span class="opt">(send HR a copy of any written agreement)</span></label><textarea data-k="app.contractText"></textarea></div></div>
+    <h3>Job you want</h3>
+    <div class="grid">
+      <div><label>Position</label><input type="text" data-k="app.position" required></div>
+      <div><label>Date available</label><input type="date" data-k="app.dateAvailable" required></div>
+      <div><label>Minimum pay wanted <span class="opt">(optional)</span></label><input type="text" data-k="app.minSalary"></div>
+    </div>
+    <div class="q"><label>Type of work <span class="opt">(pick all that apply)</span></label>
+      <div class="choices">
+        <label><input type="checkbox" data-k="app.jobType" value="full">Full time</label>
+        <label><input type="checkbox" data-k="app.jobType" value="part">Part time</label>
+        <label><input type="checkbox" data-k="app.jobType" value="temp">Temporary</label>
+        <label><input type="checkbox" data-k="app.jobType" value="intern">Internship / co-op</label></div></div>
+    <div class="q"><label>Why are you choosing to make a career change at this time? <span class="opt">(optional)</span></label><textarea data-k="app.careerChange"></textarea></div>
+    <div class="q"><label>Why are you interested in working at Workforce Solutions?</label><textarea data-k="app.whyInterested" required></textarea></div>
+  </section>
+
+  <!-- STEP: EXPERIENCE -->
+  <section class="card step" data-step="exp" data-form="application" data-title="Work history">
+    <h2>Work history</h2>
+    <p class="hint">List up to 4 jobs, most recent first, going back up to 10 years. Military service or volunteer work counts too. Please write a short job description. Don't just put "see resume."</p>
+    <div class="q"><label>May we contact your current employer to verify?</label>
+      <div class="choices"><label><input type="radio" name="ver" data-k="app.mayVerify" value="yes" required>Yes</label><label><input type="radio" name="ver" data-k="app.mayVerify" value="no">No</label></div></div>
+    <div id="employers"></div>
+    <button type="button" id="addEmp">+ Add another job</button>
+  </section>
+
+  <!-- STEP: REFERENCES -->
+  <section class="card step" data-step="refs" data-form="application" data-title="References">
+    <h2>References</h2>
+    <p class="hint">List 3 people who aren't related to you and know your work from the last 5 years. At least 2 should be former managers or supervisors.</p>
+    <div id="refs"></div>
+  </section>
+
+  <!-- STEP: W-4 -->
+  <section class="card step" data-step="w4" data-form="w4" data-title="W-4 (tax withholding)">
+    <h2>Form W-4: tax withholding</h2>
+    <p class="hint">Your answers go onto the official 2026 IRS Form W-4, exactly as the IRS publishes it. Your name, address and SSN from page 1 are already filled in. Not sure what to pick? Try the IRS estimator at <a href="https://www.irs.gov/W4App" target="_blank" rel="noopener">irs.gov/W4App</a>.</p>
+    <div class="q"><label>Step 1(c): Filing status</label>
+      <div class="choices stack">
+        <label><input type="radio" name="fs" data-k="w4.filing" value="single" required>Single or Married filing separately</label>
+        <label><input type="radio" name="fs" data-k="w4.filing" value="mfj">Married filing jointly or Qualifying surviving spouse</label>
+        <label><input type="radio" name="fs" data-k="w4.filing" value="hoh">Head of household (only if you're unmarried and pay more than half the cost of keeping up a home for yourself and a qualifying person)</label></div></div>
+    <div class="q"><label>Step 2(c): Only two jobs in total (yours + your spouse's if filing jointly)? Check this box on both W-4s.</label>
+      <div class="choices"><label><input type="checkbox" data-k="w4.twoJobs" value="1">Yes, check the Step 2(c) box</label></div></div>
+    <h3>Step 3: Dependents <span class="opt" style="font-weight:400;color:var(--mute)">(only if your total income is $200,000 or less, or $400,000 or less if married filing jointly)</span></h3>
+    <div class="grid">
+      <div><label>Qualifying children under 17</label><input type="number" min="0" step="1" data-k="w4.kids" value="0"></div>
+      <div><label>Other dependents</label><input type="number" min="0" step="1" data-k="w4.otherDeps" value="0"></div>
+      <div><label>Other credits ($) <span class="opt">(optional)</span></label><input type="number" min="0" step="1" data-k="w4.otherCredits"></div>
+    </div>
+    <p class="hint" id="step3calc" style="margin-top:8px"></p>
+    <h3>Step 4: Other adjustments <span class="opt" style="font-weight:400;color:var(--mute)">(optional)</span></h3>
+    <div class="grid">
+      <div><label>4(a) Other income, not from jobs ($/year)</label><input type="number" min="0" data-k="w4.otherIncome"></div>
+      <div><label>4(b) Deductions ($/year)</label><input type="number" min="0" data-k="w4.deductions"></div>
+      <div><label>4(c) Extra withholding ($ per pay period)</label><input type="number" min="0" data-k="w4.extra"></div>
+    </div>
+    <div class="q"><label>Exempt from withholding?</label>
+      <div class="choices"><label><input type="checkbox" data-k="w4.exempt" value="1">I claim exemption for 2026 and meet both conditions (see W-4 page 2)</label></div></div>
+  </section>
+
+  <!-- STEP: STATE WITHHOLDING (DE 4 for California, IT 4 for Ohio) -->
+  <section class="card step" data-step="statew" data-form="w4" data-title="State tax withholding">
+    <div data-show="job.state=CA" class="hidden">
+      <h2>California Form DE 4: state tax withholding</h2>
+      <p class="hint">California uses its own form for state income tax. Your answers go onto the official EDD Form DE 4. If you don't turn one in, your employer has to withhold as if you are single with zero allowances.</p>
+      <div class="q"><label>Filing status</label>
+        <div class="choices stack">
+          <label><input type="radio" name="de4fs" data-k="de4.filing" data-req="1" value="1">Single, or Married with two or more incomes</label>
+          <label><input type="radio" name="de4fs" data-k="de4.filing" data-req="1" value="2">Married (one income)</label>
+          <label><input type="radio" name="de4fs" data-k="de4.filing" data-req="1" value="3">Head of Household</label></div></div>
+      <h3>Worksheet A: regular allowances</h3>
+      <div class="choices stack">
+        <label><input type="checkbox" data-k="de4.self" value="1" checked>Allowance for yourself</label>
+        <label><input type="checkbox" data-k="de4.spouse" value="1">Allowance for your spouse (only if your spouse doesn't claim it on their own DE 4)</label>
+        <label><input type="checkbox" data-k="de4.blindSelf" value="1">You are blind</label>
+        <label><input type="checkbox" data-k="de4.blindSpouse" value="1">Your spouse is blind (only if not claimed on their own DE 4)</label></div>
+      <div class="grid" style="margin-top:8px">
+        <div><label>Dependents (not you or your spouse)</label><input type="number" min="0" step="1" data-k="de4.deps" value="0"></div>
+        <div><label>1b. Allowances for estimated deductions <span class="opt">(optional, Worksheet B)</span></label><input type="number" min="0" step="1" data-k="de4.estDed"></div>
+        <div><label>2. Extra amount withheld each paycheck ($) <span class="opt">(optional)</span></label><input type="number" min="0" data-k="de4.extra"></div>
+      </div>
+      <p class="hint" id="de4calc" style="margin-top:8px"></p>
+      <div class="q"><label>Exemption from withholding <span class="opt">(most people leave these unchecked)</span></label>
+        <div class="choices stack">
+          <label><input type="checkbox" data-k="de4.exempt" value="1">3. I claim exemption from withholding for 2026 and meet both conditions (see DE 4 page 2)</label>
+          <label><input type="checkbox" data-k="de4.notSubject" value="1">4. I am not subject to California withholding (military spouse rules)</label></div></div>
+    </div>
+    <div data-show="job.state=OH" class="hidden">
+      <h2>Ohio Form IT 4: state tax withholding</h2>
+      <p class="hint">Ohio requires every employee to fill out the IT 4. Your answers go onto the official Ohio IT 4. If you don't turn one in, your employer has to withhold as if you claim zero exemptions.</p>
+      <div class="grid">
+        <div><label>School district where you live</label><input type="text" data-k="it4.district" data-req="1"></div>
+        <div><label>School district number (4 digits)</label><input type="text" inputmode="numeric" pattern="\d{4}" data-k="it4.districtNo" data-req="1" placeholder="####"></div>
+      </div>
+      <p class="hint">Don't know it? Look up your home address in <a href="https://thefinder.tax.ohio.gov/" target="_blank" rel="noopener">The Finder at tax.ohio.gov</a>.</p>
+      <div class="q"><label>1. Can someone else claim you as a dependent on their Ohio tax return?</label>
+        <div class="choices"><label><input type="radio" name="it4dep" data-k="it4.isDependent" data-req="1" value="yes">Yes</label><label><input type="radio" name="it4dep" data-k="it4.isDependent" data-req="1" value="no">No</label></div></div>
+      <div class="q"><label>2. Are you married, and does your spouse file a joint Ohio return with you?</label>
+        <div class="choices"><label><input type="radio" name="it4sp" data-k="it4.joint" data-req="1" value="yes">Yes</label><label><input type="radio" name="it4sp" data-k="it4.joint" data-req="1" value="no">No</label></div></div>
+      <div class="grid">
+        <div><label>3. Number of dependents</label><input type="number" min="0" step="1" data-k="it4.deps" value="0"></div>
+        <div><label>5. Extra Ohio tax withheld each paycheck ($) <span class="opt">(optional)</span></label><input type="number" min="0" data-k="it4.extra"></div>
+      </div>
+      <p class="hint" id="it4calc" style="margin-top:8px"></p>
+      <div class="q"><label>Section III: withholding waiver <span class="opt">(most people pick "None")</span></label>
+        <select data-k="it4.waiver">
+          <option value="">None - withhold Ohio tax from my pay</option>
+          <option value="0">I am a full-year resident of Indiana, Kentucky, Michigan, Pennsylvania, or West Virginia</option>
+          <option value="1">I am a resident military servicemember stationed outside Ohio on active duty orders</option>
+          <option value="2">I am a nonresident military servicemember stationed in Ohio due to military orders</option>
+          <option value="3">I am a nonresident civilian spouse of a servicemember, in Ohio only because of my spouse's orders</option>
+          <option value="4">I am exempt from Ohio withholding under R.C. 5747.06(A)(1) through (6)</option>
+        </select></div>
+    </div>
+  </section>
+
+  <!-- STEP: I-9 -->
+  <section class="card step" data-step="i9" data-form="i9" data-title="I-9 (work eligibility)">
+    <h2>Form I-9, Section 1</h2>
+    <p class="hint">Your answers go onto the official Form I-9 (edition 01/20/25), exactly as USCIS publishes it. You fill in Section 1. On or before your first day, bring your original ID documents to HR. HR completes Section 2 after looking at them.</p>
+    <div class="q"><label>I attest, under penalty of perjury, that I am (check one):</label>
+      <div class="choices stack">
+        <label><input type="radio" name="cit" data-k="i9.status" value="1" required>1. A citizen of the United States</label>
+        <label><input type="radio" name="cit" data-k="i9.status" value="2">2. A noncitizen national of the United States</label>
+        <label><input type="radio" name="cit" data-k="i9.status" value="3">3. A lawful permanent resident</label>
+        <label><input type="radio" name="cit" data-k="i9.status" value="4">4. A noncitizen (other than 2 and 3) authorized to work</label></div>
+      <div class="sub hidden" data-show="i9.status=3"><label>USCIS or A-Number</label><input type="text" data-k="i9.lprNumber" data-req="1"></div>
+      <div class="sub hidden" data-show="i9.status=4">
+        <div class="grid">
+          <div><label>Work authorization expires</label><input type="date" data-k="i9.authExp" data-req="1"></div>
+          <div class="choices" style="align-items:end"><label><input type="checkbox" data-k="i9.noExp" value="1">No expiration date (N/A)</label></div>
+        </div>
+        <label style="margin-top:10px">Give ONE of these:</label>
+        <div class="choices">
+          <label><input type="radio" name="dt" data-k="i9.docType" data-req="1" value="anum">USCIS A-Number</label>
+          <label><input type="radio" name="dt" data-k="i9.docType" data-req="1" value="i94">Form I-94 Admission Number</label>
+          <label><input type="radio" name="dt" data-k="i9.docType" data-req="1" value="passport">Foreign passport number</label></div>
+        <div class="grid" style="margin-top:8px">
+          <div><label>Number</label><input type="text" data-k="i9.docNumber" data-req="1"></div>
+          <div data-show="i9.docType=passport" class="hidden"><label>Country of issuance</label><input type="text" data-k="i9.passportCountry"></div>
+        </div>
+      </div></div>
+    <p class="notice">Did someone help you fill this out or translate it? Tell HR. They'll complete the preparer/translator page (Supplement A) on paper, because the I-9 doesn't allow that page to be signed electronically.</p>
+  </section>
+
+  <!-- STEP: I-9 DOCUMENTS UPLOAD -->
+  <section class="card step" data-step="docs" data-form="i9" data-title="Upload your I-9 documents">
+    <h2>Upload your I-9 documents</h2>
+    <p class="hint">These documents show <b>who you are</b> and that you are <b>allowed to work in the U.S.</b> The rules are the same in California and Ohio. <b>You choose</b> which documents to use from the official I-9 lists below.</p>
+    <p class="hint">Take a clear photo of each one (front and back if both sides have information), or upload a PDF. Documents must be unexpired originals, not photocopies.</p>
+    <div class="q"><label>Which documents will you use?</label>
+      <div class="choices stack">
+        <label><input type="radio" name="docch" data-k="docs.choice" value="A" required>One document from List A</label>
+        <label><input type="radio" name="docch" data-k="docs.choice" value="BC">One from List B + one from List C</label>
+        <label><input type="radio" name="docch" data-k="docs.choice" value="later">I'll bring my original documents to HR instead</label></div></div>
+    <details class="doclist"><summary>See the document lists</summary>
+      <p><b>List A</b> (proves identity <b>and</b> work authorization, so one is enough), for example:</p>
+      <ul><li>U.S. passport or U.S. passport card</li><li>Permanent Resident Card ("green card", Form I-551)</li><li>Employment Authorization Document with photo (Form I-766)</li><li>Foreign passport with Form I-94 or a temporary I-551 stamp</li></ul>
+      <p><b>List B</b> (proves identity), for example:</p>
+      <ul><li>Driver's license or state ID card (any U.S. state, including California or Ohio)</li><li>School ID or voter registration card</li><li>U.S. military card or draft record</li></ul>
+      <p><b>List C</b> (proves work authorization), for example:</p>
+      <ul><li>Social Security card (one without a work restriction)</li><li>Birth certificate issued by a U.S. state, county or city</li><li>U.S. Citizen ID Card or certain DHS documents</li></ul>
+      <p>The full official lists are on the last page of Form I-9 and at <a href="https://www.uscis.gov/i-9-central/form-i-9-acceptable-documents" target="_blank" rel="noopener">uscis.gov</a>.</p>
+    </details>
+    <div class="sub hidden" data-show="docs.choice=A"><label>Your List A document</label><div class="upz" data-slot="A"></div></div>
+    <div class="sub hidden" data-show="docs.choice=BC">
+      <label>Your List B document (identity)</label><div class="upz" data-slot="B"></div>
+      <label style="margin-top:12px">Your List C document (work authorization)</label><div class="upz" data-slot="C"></div></div>
+    <p class="notice">On or before your first day, HR still needs to <b>see your original documents in person</b>. Uploading photos here does not replace that. Your photos are saved privately to your HR file.</p>
+    <div class="err" id="docsErr"></div>
+  </section>
+
+  <!-- STEP: SIGN -->
+  <section class="card step" data-step="sign" data-title="Review & sign">
+    <h2>Review & sign</h2>
+    <p class="hint">Draw your signature below with your finger or mouse. It goes only on the forms you check below.</p>
+    <label>Your signature <span class="req">*</span></label>
+    <canvas id="sig" class="sigbox"></canvas>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><span class="hint">Sign above</span><button type="button" id="clearSig">Clear</button></div>
+    <div><label>Your full legal name <span class="opt">(filled in for you, so check it)</span></label><input type="text" data-k="sign.typedName" required></div>
+    <p class="notice esonly">You are signing the official English forms. The Spanish on this page is a translation to help you.</p>
+    <div id="agreements" style="margin-top:12px"></div>
+    <div class="err" id="signErr"></div>
+    <div class="pvopt"><p class="hint" style="margin:0 0 6px">Want to see your forms before you send them? <span class="opt">(optional)</span></p><button type="button" id="previewBtn">Preview my forms</button></div>
+  </section>
+
+  <!-- STEP: PREVIEW -->
+  <section class="card step" data-step="preview" data-title="Preview your forms">
+    <h2>Preview your forms</h2>
+    <p class="hint">This is exactly how your forms will be saved, one after another. Need to fix something? Press <b>Back</b>. Nothing is sent until you press <b>Submit</b>.</p>
+    <div class="choices" id="pvTabs" style="margin-bottom:10px"></div>
+    <div id="pvStatus" class="hint"></div>
+    <div id="pvPages"></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="card step" data-step="done" data-title="Done">
+    <div id="working"><h2>Saving your forms...</h2><div class="spinner"></div><p class="hint" id="progress">Filling in your forms. Keep this page open.</p></div>
+    <div id="finished" class="hidden"><h2 class="ok">All done, thank you!</h2><p>Your forms were sent to Workforce Solution HR. You can close this page.</p><p class="hint">For your I-9: bring your original ID documents (for example a passport, or a driver's license plus Social Security card) on or before your first day.</p>
+      <div class="sub"><p style="margin:0 0 8px"><b>Want a copy for yourself?</b> <span class="opt">(optional)</span></p><button type="button" id="zipBtn" class="primary">Download a copy (ZIP)</button><p class="hint" id="zipNote" style="margin:8px 0 0">This file has your Social Security number in it. Keep it somewhere private, and don't save it on a shared phone or computer.</p></div></div>
+    <div id="failed" class="hidden"><h2 style="color:var(--err)">Something went wrong</h2><p id="failMsg"></p><button type="button" id="retry" class="primary">Try again</button></div>
+  </section>
+  </form>
+</main>
+<div class="bar"><div class="in"><button type="button" id="back">Back</button><span class="err" id="navErr" style="align-self:center"></span><button type="button" id="next" class="primary">Next</button></div></div>
+
+<script>
+/* =====================================================================
+   WFS Intake - PDF filling library (runs in the employee's browser)
+   - Application: text is drawn onto the Workforce Solution layout.
+   - W-4 and I-9: ONLY the official form fields are filled. No page is
+     added, removed, moved or redrawn. The signature image is placed on
+     the official signature line. The employee's fields are then set to
+     read-only; HR's boxes (I-9 Section 2, W-4 first date) stay fillable.
+   ===================================================================== */
+var WFS = (function () {
+  var L = PDFLib;
+
+  // ---------- helpers ----------
+  function b64ToBytes(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(bytes) {
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function v(x) { return (x === undefined || x === null) ? '' : String(x).trim(); }
+  // Keep only characters the standard PDF font can print.
+  function clean(font, text) {
+    text = v(text).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ');
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      try { font.encodeText(text[i]); out += text[i]; } catch (e) { out += '?'; }
+    }
+    return out;
+  }
+  function today() {
+    var d = new Date();
+    return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2) + '/' + d.getFullYear();
+  }
+  function stampText() {
+    var d = new Date();
+    return 'Signed electronically ' + today() + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function money(n) {
+    n = Number(n) || 0;
+    return n ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
+  }
+  function digits(s) { return v(s).replace(/\D/g, ''); }
+  function fmtSSN(s) { s = digits(s); return s.length === 9 ? s.slice(0, 3) + '-' + s.slice(3, 5) + '-' + s.slice(5) : s; }
+  function fmtDate(iso) { // yyyy-mm-dd -> mm/dd/yyyy
+    iso = v(iso); var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? m[2] + '/' + m[3] + '/' + m[1] : iso;
+  }
+  function fmtMonthYear(ym) { // yyyy-mm -> mm/yyyy
+    ym = v(ym); var m = ym.match(/^(\d{4})-(\d{2})$/);
+    return m ? m[2] + '/' + m[1] : ym;
+  }
+
+  // Draw text inside a box [x0,y0,x1,y1]; shrinks or wraps to fit.
+  function txt(page, font, rect, value, opt) {
+    opt = opt || {};
+    var t = clean(font, value); if (!t) return;
+    var x0 = rect[0] + 2, y0 = rect[1], w = rect[2] - rect[0] - 4, h = rect[3] - rect[1];
+    var size = Math.min(opt.size || 10, h - 3);
+    var multi = h >= 28 || opt.multi;
+    if (!multi) {
+      while (size > 5 && font.widthOfTextAtSize(t, size) > w) size -= 0.5;
+      page.drawText(t, { x: x0, y: y0 + (h - size) / 2 + 1, size: size, font: font, color: L.rgb(0, 0, 0.35) });
+      return;
+    }
+    // wrap
+    size = Math.min(opt.size || 9, 10);
+    var lines;
+    for (;;) {
+      lines = wrap(font, t, size, w);
+      if (lines.length * size * 1.15 <= h - 2 || size <= 5) break;
+      size -= 0.5;
+    }
+    var y = rect[3] - size - 1;
+    for (var i = 0; i < lines.length; i++) {
+      page.drawText(lines[i], { x: x0, y: y, size: size, font: font, color: L.rgb(0, 0, 0.35) });
+      y -= size * 1.15;
+    }
+  }
+  function wrap(font, t, size, w) {
+    var words = t.split(' '), lines = [], cur = '';
+    words.forEach(function (wd) {
+      var test = cur ? cur + ' ' + wd : wd;
+      if (font.widthOfTextAtSize(test, size) <= w) cur = test;
+      else { if (cur) lines.push(cur); cur = wd; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // Draw an X inside a small checkbox rect
+  function chk(page, rect, on) {
+    if (!on) return;
+    var p = 1.5, c = L.rgb(0, 0, 0.35);
+    page.drawLine({ start: { x: rect[0] + p, y: rect[1] + p }, end: { x: rect[2] - p, y: rect[3] - p }, thickness: 1.2, color: c });
+    page.drawLine({ start: { x: rect[0] + p, y: rect[3] - p }, end: { x: rect[2] - p, y: rect[1] + p }, thickness: 1.2, color: c });
+  }
+  function yn(page, yesRect, noRect, val) {
+    if (val === 'yes') chk(page, yesRect, true);
+    if (val === 'no') chk(page, noRect, true);
+  }
+  // Signature image fitted into a box, plus a small e-sign stamp under it
+  function sign(page, img, font, rect, stamp) {
+    if (!img) return;
+    var bw = rect[2] - rect[0], bh = rect[3] - rect[1];
+    var sc = Math.min(bw / img.width, bh / img.height);
+    var w = img.width * sc, h = img.height * sc;
+    page.drawImage(img, { x: rect[0], y: rect[1], width: w, height: h });
+    if (stamp) page.drawText(stampText(), { x: rect[0] + w + 6, y: rect[1] + 2, size: 5.5, font: font, color: L.rgb(0.35, 0.35, 0.35) });
+  }
+  // Remove every interactive field + widget (used only on the Application)
+  function stripForm(doc) {
+    doc.getPages().forEach(function (p) {
+      var annots = p.node.Annots(); if (!annots) return;
+      var keep = [];
+      for (var i = 0; i < annots.size(); i++) {
+        var ref = annots.get(i), a = doc.context.lookup(ref);
+        var st = a && a.get && a.get(L.PDFName.of('Subtype'));
+        if (!(st && st.toString() === '/Widget')) keep.push(ref);
+      }
+      p.node.set(L.PDFName.of('Annots'), doc.context.obj(keep));
+    });
+    doc.catalog.delete(L.PDFName.of('AcroForm'));
+  }
+
+  // ---------- APPLICATION (Workforce Solution's own form) ----------
+  var EMP = [ // 4 employer blocks on page 2
+    { from: [36,666,107,679], to: [36,649,108,659], name: [109,630,273,684], start: [301,670,356,685], end: [301,652,356,667], bonus: [358,633,439,648], annual: [404,676,414,686], hourly: [404,658,414,668], reason: [443,630,575,684], phone: [90,609,205,631], sup: [319,608,575,630], title: [79,593,576,608], d1: [36,570,576,585], d2: [36,556,576,569] },
+    { from: [36,501,107,514], to: [36,483,107,495], name: [109,464,273,520], start: [301,505,356,519], end: [301,486,356,501], bonus: [358,467,439,482], annual: [403,511,413,521], hourly: [403,491,413,501], reason: [443,464,575,520], phone: [85,443,204,465], sup: [321,444,577,466], title: [79,427,576,441], d1: [36,404,576,418], d2: [36,389,576,403] },
+    { from: [36,335,107,348], to: [36,317,107,328], name: [109,298,273,354], start: [301,338,356,353], end: [301,320,356,335], bonus: [358,301,439,316], annual: [404,345,414,354], hourly: [404,325,414,334], reason: [443,298,575,354], phone: [90,276,207,298], sup: [317,278,577,300], title: [79,261,576,275], d1: [36,238,576,252], d2: [36,223,576,237] },
+    { from: [36,169,107,182], to: [36,151,107,162], name: [109,132,273,187], start: [301,172,356,187], end: [301,154,356,169], bonus: [358,135,439,150], annual: [404,180,414,189], hourly: [404,160,414,169], reason: [443,132,575,187], phone: [101,111,205,133], sup: [317,112,579,134], title: [79,95,576,109], d1: [35,72,576,86], d2: null }
+  ];
+  var REF = [ // 3 reference columns on page 3
+    { name: [37,685,216,701], title: [37,660,216,676], co: [37,635,216,651], addr: [37,610,216,625], aHome: [115,624,125,634], aWork: [182,625,192,634], city: [37,584,216,601], phone: [36,556,186,574], pHome: [115,574,125,583], pCell: [155,574,165,583], email: [34,533,215,552], yrs: [105,520,216,533], yes: [163,506,173,515], no: [191,506,201,516] },
+    { name: [218,685,397,701], title: [218,660,397,676], co: [218,635,397,651], addr: [218,610,397,625], aHome: [295,625,305,634], aWork: [365,626,375,635], city: [218,584,397,601], phone: [215,556,365,575], pHome: [296,574,306,583], pCell: [333,574,343,583], email: [218,534,397,550], yrs: [291,520,397,533], yes: [347,506,357,516], no: [373,506,383,516] },
+    { name: [398,685,576,701], title: [398,660,576,676], co: [398,635,576,651], addr: [398,610,576,625], aHome: [471,625,481,634], aWork: [540,625,550,634], city: [398,584,576,601], phone: [397,559,547,576], pHome: [471,574,481,584], pCell: [508,574,518,584], email: [398,534,576,549], yrs: [473,520,576,533], yes: [525,506,535,516], no: [551,506,561,516] }
+  ];
+
+  async function fillApplication(tplBytes, d, sigPng) {
+    var doc = await L.PDFDocument.load(tplBytes, { ignoreEncryption: true });
+    stripForm(doc);
+    var f = await doc.embedFont(L.StandardFonts.Helvetica);
+    var sig = sigPng ? await doc.embedPng(sigPng) : null;
+    var P = doc.getPages(), p = d.person, a = d.app;
+    var T = function (pg, r, val, o) { txt(P[pg], f, r, val, o); };
+    var X = function (pg, r, on) { chk(P[pg], r, on); };
+
+    // Page 1 - personal
+    T(0, [37,601,256,623], p.last); T(0, [258,602,445,624], p.first); T(0, [446,603,596,625], p.middle);
+    T(0, [36,580,301,602], [p.street, p.apt ? 'Apt ' + p.apt : ''].filter(Boolean).join(', '));
+    T(0, [304,581,446,603], p.city); T(0, [450,581,502,603], p.state); T(0, [507,582,592,604], p.zip);
+    T(0, [36,561,213,579], p.homePhone); T(0, [217,559,397,581], p.cellPhone); T(0, [398,559,550,581], p.workPhone);
+    T(0, [36,536,575,558], p.email);
+    yn(P[0], [503,526,513,537], [538,526,549,537], a.otherName); T(0, [150,516,495,527], a.otherNameText, { size: 9 });
+    yn(P[0], [502,507,513,517], [538,506,549,518], a.knowAnyone); T(0, [34,478,571,500], a.knowAnyoneText);
+    yn(P[0], [502,464,513,475], [538,465,550,476], a.employedBefore);
+    T(0, [86,445,151,467], a.prevWhen); T(0, [217,445,372,467], a.prevTitle); T(0, [445,447,600,469], a.prevManager);
+    var rf = a.referral || [];
+    X(0, [35,429,45,438], rf.indexOf('wfsWebsite') > -1); X(0, [206,429,216,438], rf.indexOf('otherWebsite') > -1);
+    X(0, [282,429,292,438], rf.indexOf('advertisement') > -1); X(0, [382,429,392,438], rf.indexOf('employeeReferral') > -1);
+    X(0, [493,429,503,438], rf.indexOf('agency') > -1); X(0, [100,421,110,430], rf.indexOf('college') > -1);
+    X(0, [126,421,136,430], rf.indexOf('self') > -1); X(0, [206,420,216,429], rf.indexOf('other') > -1);
+    T(0, [150,408,495,419], a.referralSpecify);
+    yn(P[0], [504,400,514,409], [538,400,548,409], a.over18);
+    yn(P[0], [504,391,514,400], [538,392,548,401], a.canProve);
+    yn(P[0], [504,382,514,391], [538,382,548,391], a.accommodation); T(0, [35,352,573,374], a.accommodationText);
+    yn(P[0], [502,339,512,349], [539,339,549,349], a.contract); T(0, [33,254,575,324], a.contractText);
+    T(0, [69,212,305,232], a.position); T(0, [312,212,454,232], fmtDate(a.dateAvailable)); T(0, [455,212,576,227], a.minSalary);
+    var jt = a.jobType || [];
+    X(0, [36,195,46,204], jt.indexOf('full') > -1); X(0, [171,195,181,204], jt.indexOf('part') > -1);
+    X(0, [306,194,316,203], jt.indexOf('temp') > -1); X(0, [441,195,451,204], jt.indexOf('intern') > -1);
+    T(0, [33,153,575,175], a.careerChange); T(0, [33,121,574,147], a.whyInterested);
+
+    // Page 2 - experience
+    T(1, [35,750,578,764], 'Applicant: ' + p.last + ', ' + p.first, { size: 8 });
+    yn(P[1], [194,705,205,715], [252,705,262,715], a.mayVerify);
+    (a.employers || []).slice(0, 4).forEach(function (e, i) {
+      var b = EMP[i];
+      T(1, b.from, fmtMonthYear(e.from)); T(1, b.to, e.current ? 'Present' : fmtMonthYear(e.to));
+      T(1, b.name, [e.company, e.address].filter(Boolean).join(' - '), { multi: true });
+      T(1, b.start, e.startPay); T(1, b.end, e.endPay); T(1, b.bonus, e.bonus);
+      X(1, b.annual, e.payType === 'annual'); X(1, b.hourly, e.payType === 'hourly');
+      T(1, b.reason, e.reason, { multi: true }); T(1, b.phone, e.phone); T(1, b.sup, e.supervisor); T(1, b.title, e.title);
+      var desc = v(e.description);
+      if (b.d2) {
+        var lines = wrap(f, clean(f, desc), 9, b.d1[2] - b.d1[0] - 4);
+        T(1, b.d1, lines[0] || '', { size: 9 }); T(1, b.d2, lines.slice(1).join(' '), { size: 9 });
+      } else T(1, b.d1, desc, { size: 9 });
+    });
+
+    // Page 3 - references
+    (a.references || []).slice(0, 3).forEach(function (r, i) {
+      var c = REF[i];
+      T(2, c.name, r.name); T(2, c.title, r.title); T(2, c.co, r.company); T(2, c.addr, r.address);
+      X(2, c.aHome, r.addressType === 'home'); X(2, c.aWork, r.addressType === 'work');
+      T(2, c.city, r.cityStateZip); T(2, c.phone, r.phone);
+      X(2, c.pHome, r.phoneType === 'home'); X(2, c.pCell, r.phoneType === 'cell');
+      T(2, c.email, r.email); T(2, c.yrs, r.years); yn(P[2], c.yes, c.no, r.reported);
+    });
+
+    // Signatures + dates (application p3, background notice p4, I-9 notice p5)
+    sign(P[2], sig, f, [30,240,300,266], true); T(2, [426,234,570,263], today());
+    sign(P[3], sig, f, [32,279,150,304], true); T(3, [262,278,380,292], 'Date: ' + today());
+    sign(P[4], sig, f, [32,412,150,437], true); T(4, [262,411,380,425], 'Date: ' + today());
+    return doc.save();
+  }
+
+  // ---------- Official-form field helpers ----------
+  // Lock the fields the employee filled, so their answers can't be changed. HR-only boxes stay fillable.
+  function lock(form, names) {
+    names.forEach(function (n) { try { form.getField(n).enableReadOnly(); } catch (e) { console.warn('lock', n, e.message); } });
+  }
+  function setText(form, font, name, value) {
+    try { var fld = form.getTextField(name); var t = clean(font, value); var ml = fld.getMaxLength(); if (ml) t = t.slice(0, ml); fld.setText(t); }
+    catch (e) { console.warn('field', name, e.message); }
+  }
+  function setCheck(form, name, on) {
+    try { var c = form.getCheckBox(name); on ? c.check() : c.uncheck(); } catch (e) { console.warn('check', name, e.message); }
+  }
+
+  // ---------- W-4 (federal - fields only) ----------
+  async function fillW4(tplBytes, d, sigPng, employer) {
+    var doc = await L.PDFDocument.load(tplBytes, { ignoreEncryption: true });
+    var acro = doc.catalog.lookup(L.PDFName.of('AcroForm'));
+    if (acro) acro.delete(L.PDFName.of('XFA')); // use the standard form fields (not the XFA layer)
+    var f = await doc.embedFont(L.StandardFonts.Helvetica);
+    var form = doc.getForm(), p = d.person, w = d.w4;
+    var N = 'topmostSubform[0].Page1[0].';
+    setText(form, f, N + 'Step1a[0].f1_01[0]', p.first + (p.middle ? ' ' + p.middle.charAt(0) : ''));
+    setText(form, f, N + 'Step1a[0].f1_02[0]', p.last);
+    setText(form, f, N + 'Step1a[0].f1_03[0]', [p.street, p.apt ? 'Apt ' + p.apt : ''].filter(Boolean).join(', '));
+    setText(form, f, N + 'Step1a[0].f1_04[0]', p.city + ', ' + p.state + ' ' + p.zip);
+    setText(form, f, N + 'f1_05[0]', fmtSSN(p.ssn));
+    setCheck(form, N + 'c1_1[0]', w.filing === 'single');
+    setCheck(form, N + 'c1_1[1]', w.filing === 'mfj');
+    setCheck(form, N + 'c1_1[2]', w.filing === 'hoh');
+    setCheck(form, N + 'c1_2[0]', !!w.twoJobs);
+    var k = (Number(w.kids) || 0) * 2200, o = (Number(w.otherDeps) || 0) * 500, oc = Number(w.otherCredits) || 0;
+    setText(form, f, N + 'Step3_ReadOrder[0].f1_06[0]', money(k));
+    setText(form, f, N + 'Step3_ReadOrder[0].f1_07[0]', money(o));
+    setText(form, f, N + 'f1_08[0]', money(k + o + oc));
+    setText(form, f, N + 'f1_09[0]', money(w.otherIncome));
+    setText(form, f, N + 'f1_10[0]', money(w.deductions));
+    setText(form, f, N + 'f1_11[0]', money(w.extra));
+    setCheck(form, N + 'c1_3[0]', !!w.exempt);
+    // Employers Only box (pre-filled from settings; first date of employment left for HR)
+    if (employer) {
+      setText(form, f, N + 'f1_12[0]', [employer.name, employer.address].filter(Boolean).join(', '));
+      setText(form, f, N + 'f1_14[0]', employer.ein);
+    }
+    form.updateFieldAppearances(f);
+    // lock Steps 1-4 + exempt box; "Employers Only" box stays fillable for HR (first date of employment)
+    lock(form, ['Step1a[0].f1_01[0]', 'Step1a[0].f1_02[0]', 'Step1a[0].f1_03[0]', 'Step1a[0].f1_04[0]', 'f1_05[0]', 'c1_1[0]', 'c1_1[1]', 'c1_1[2]', 'c1_2[0]',
+      'Step3_ReadOrder[0].f1_06[0]', 'Step3_ReadOrder[0].f1_07[0]', 'f1_08[0]', 'f1_09[0]', 'f1_10[0]', 'f1_11[0]', 'c1_3[0]'].map(function (n) { return N + n; }));
+    var pg = doc.getPages()[0];
+    if (sigPng) sign(pg, await doc.embedPng(sigPng), f, [102,92,440,116], true);
+    pg.drawText(today(), { x: 466, y: 93, size: 10, font: f, color: L.rgb(0, 0, 0.35) });
+    return doc.save();
+  }
+
+  // ---------- California DE 4 (official EDD form - fields only) ----------
+  async function fillDE4(tplBytes, d, sigPng, employer) {
+    var doc = await L.PDFDocument.load(tplBytes, { ignoreEncryption: true });
+    var f = await doc.embedFont(L.StandardFonts.Helvetica);
+    var form = doc.getForm(), p = d.person, c = d.de4 || {};
+    var a = (c.self ? 1 : 0) + (c.spouse ? 1 : 0) + (c.blindSelf ? 1 : 0) + (c.blindSpouse ? 1 : 0) + (Number(c.deps) || 0), b = Number(c.estDed) || 0;
+    setText(form, f, 'Name 1', [p.first, p.middle, p.last].filter(Boolean).join(' '));
+    setText(form, f, 'Social Security Number 1', fmtSSN(p.ssn));
+    setText(form, f, 'Address 1', [p.street, p.apt ? 'Apt ' + p.apt : ''].filter(Boolean).join(', '));
+    setText(form, f, 'City', p.city); setText(form, f, 'State', p.state); setText(form, f, 'ZIP Code', p.zip);
+    ['1', '2', '3'].forEach(function (n) { setCheck(form, 'Filing Status ' + n, c.filing === n); });
+    var exempt = !!c.exempt || !!c.notSubject;
+    if (!exempt) {
+      setText(form, f, '1a', String(a)); setText(form, f, '1b', b ? String(b) : ''); setText(form, f, '1c', String(a + b));
+      setText(form, f, '2', money(c.extra));
+      // Worksheet A (page 3)
+      setText(form, f, 'WKsheetA_A', c.self ? '1' : ''); setText(form, f, 'WKsheetA_B', c.spouse ? '1' : '');
+      setText(form, f, 'WKsheetA_C', c.blindSelf ? '1' : ''); setText(form, f, 'WKsheetA_D', c.blindSpouse ? '1' : '');
+      setText(form, f, 'WKsheetA_E', Number(c.deps) ? String(Number(c.deps)) : ''); setText(form, f, 'WKsheetA_F', String(a));
+    }
+    setCheck(form, 'WHexempt', !!c.exempt); setCheck(form, 'notsubj2WH', !!c.notSubject);
+    setText(form, f, 'Date Employee Signed', today());
+    if (employer) setText(form, f, "Employer's Name and Address", [employer.name, employer.address].filter(Boolean).join('\n'));
+    form.updateFieldAppearances(f);
+    lock(form, ['Name 1', 'Social Security Number 1', 'Address 1', 'City', 'State', 'ZIP Code', 'Filing Status 1', 'Filing Status 2', 'Filing Status 3', '1a', '1b', '1c', '2', 'WHexempt', 'notsubj2WH', 'Date Employee Signed',
+      'WKsheetA_A', 'WKsheetA_B', 'WKsheetA_C', 'WKsheetA_D', 'WKsheetA_E', 'WKsheetA_F']);
+    try { form.getButton('Clear Form').enableReadOnly(); } catch (e) {}
+    var pg = doc.getPages()[0];
+    if (sigPng) sign(pg, await doc.embedPng(sigPng), f, [138, 376, 330, 398], true);
+    return doc.save();
+  }
+
+  // ---------- Ohio IT 4 (official Ohio Dept. of Taxation form - fields only) ----------
+  async function fillIT4(tplBytes, d, sigPng) {
+    var doc = await L.PDFDocument.load(tplBytes, { ignoreEncryption: true });
+    var f = await doc.embedFont(L.StandardFonts.Helvetica);
+    var form = doc.getForm(), p = d.person, c = d.it4 || {};
+    var l1 = c.isDependent === 'yes' ? 0 : 1, l2 = c.joint === 'yes' ? 1 : 0, l3 = Number(c.deps) || 0;
+    setText(form, f, 'Employee Name', [p.first, p.middle, p.last].filter(Boolean).join(' '));
+    setText(form, f, 'Employee SSN', fmtSSN(p.ssn));
+    setText(form, f, 'Address city state ZIP code', [p.street, p.apt ? 'Apt ' + p.apt : '', p.city, p.state + ' ' + p.zip].filter(Boolean).join(', '));
+    setText(form, f, 'School district of residence See The Finder at taxohiogov', c.district);
+    setText(form, f, 'School district number', digits(c.districtNo));
+    if (c.waiver === '' || c.waiver == null) {
+      setText(form, f, 'undefined', String(l1)); setText(form, f, 'undefined_2', String(l2)); setText(form, f, 'undefined_3', String(l3));
+      setText(form, f, 'undefined_4', String(l1 + l2 + l3)); setText(form, f, 'undefined_5', money(c.extra));
+    } else { try { form.getRadioGroup('Waiver').select(String(c.waiver)); } catch (e) { console.warn('waiver', e.message); } }
+    setText(form, f, 'Date', today());
+    form.getFields().forEach(function (x) { if (x instanceof L.PDFTextField) try { x.setFontSize(10); } catch (e) {} }); // the blank form uses auto-size, which prints huge
+    form.updateFieldAppearances(f);
+    lock(form, ['Employee Name', 'Employee SSN', 'Address city state ZIP code', 'School district of residence See The Finder at taxohiogov', 'School district number',
+      'undefined', 'undefined_2', 'undefined_3', 'undefined_4', 'undefined_5', 'Waiver', 'Date']);
+    var pg = doc.getPages()[0];
+    if (sigPng) sign(pg, await doc.embedPng(sigPng), f, [82, 56, 300, 78], true);
+    return doc.save();
+  }
+
+  // ---------- I-9 (federal - Section 1 fields only) ----------
+  async function fillI9(tplBytes, d, sigPng, employer) {
+    var doc = await L.PDFDocument.load(tplBytes, { ignoreEncryption: true });
+    var f = await doc.embedFont(L.StandardFonts.Helvetica);
+    var form = doc.getForm(), p = d.person, s = d.i9;
+    setText(form, f, 'Last Name (Family Name)', p.last);
+    setText(form, f, 'First Name Given Name', p.first);
+    setText(form, f, 'Employee Middle Initial (if any)', v(p.middle).charAt(0));
+    setText(form, f, 'Employee Other Last Names Used (if any)', p.otherLastNames || 'N/A');
+    setText(form, f, 'Address Street Number and Name', p.street);
+    setText(form, f, 'Apt Number (if any)', p.apt || 'N/A');
+    setText(form, f, 'City or Town', p.city);
+    try { form.getDropdown('State').select(p.state); } catch (e) { console.warn('state', e.message); }
+    setText(form, f, 'ZIP Code', digits(p.zip).slice(0, 5));
+    setText(form, f, 'Date of Birth mmddyyyy', fmtDate(p.dob));
+    setText(form, f, 'US Social Security Number', digits(p.ssn));
+    setText(form, f, "Employees E-mail Address", p.email);
+    setText(form, f, 'Telephone Number', p.cellPhone || p.homePhone);
+    setCheck(form, 'CB_1', s.status === '1');
+    setCheck(form, 'CB_2', s.status === '2');
+    setCheck(form, 'CB_3', s.status === '3');
+    setCheck(form, 'CB_4', s.status === '4');
+    if (s.status === '3') setText(form, f, '3 A lawful permanent resident Enter USCIS or ANumber', s.lprNumber);
+    if (s.status === '4') {
+      setText(form, f, 'Exp Date mmddyyyy', s.noExp ? 'N/A' : fmtDate(s.authExp));
+      if (s.docType === 'anum') setText(form, f, 'USCIS ANumber', s.docNumber);
+      if (s.docType === 'i94') setText(form, f, 'Form I94 Admission Number', s.docNumber);
+      if (s.docType === 'passport') setText(form, f, 'Foreign Passport Number and Country of IssuanceRow1', s.docNumber + ' ' + v(s.passportCountry));
+    }
+    setText(form, f, "Today's Date mmddyyy", today());
+    // Section 2: only the employer's name/address is pre-filled. HR completes the rest after seeing the documents.
+    if (employer) {
+      setText(form, f, 'Employers Business or Org Name', employer.name);
+      setText(form, f, 'Employers Business or Org Address', employer.address);
+    }
+    form.updateFieldAppearances(f);
+    // lock all of Section 1; Section 2 and the Supplements stay fillable for HR
+    lock(form, ['Last Name (Family Name)', 'First Name Given Name', 'Employee Middle Initial (if any)', 'Employee Other Last Names Used (if any)',
+      'Address Street Number and Name', 'Apt Number (if any)', 'City or Town', 'State', 'ZIP Code', 'Date of Birth mmddyyyy', 'US Social Security Number',
+      'Employees E-mail Address', 'Telephone Number', 'CB_1', 'CB_2', 'CB_3', 'CB_4', '3 A lawful permanent resident Enter USCIS or ANumber',
+      'Exp Date mmddyyyy', 'USCIS ANumber', 'Form I94 Admission Number', 'Foreign Passport Number and Country of IssuanceRow1', 'Signature of Employee', "Today's Date mmddyyy"]);
+    var pg = doc.getPages()[0];
+    if (sigPng) sign(pg, await doc.embedPng(sigPng), f, [60,420,300,435], false);
+    return doc.save();
+  }
+
+  // ---------- Existing employees: photos/PDFs -> one PDF ----------
+  async function loadImage(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { res(im); }; im.onerror = rej; im.src = url;
+    });
+  }
+  // cleanUp: grayscale + auto-contrast so a phone photo reads like a scan (nothing is added or changed in the content)
+  async function imageToJpeg(file, cleanUp) {
+    var im = await loadImage(file);
+    var max = 2000, sc = Math.min(1, max / Math.max(im.width, im.height));
+    var c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+    var g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height);
+    if (cleanUp) {
+      var data = g.getImageData(0, 0, c.width, c.height), px = data.data, hist = new Array(256).fill(0), n = px.length / 4;
+      for (var i = 0; i < px.length; i += 4) { var y = Math.round(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]); px[i] = y; hist[y]++; }
+      var lo = 0, hi = 255, acc = 0;
+      while (lo < 255 && (acc += hist[lo]) < n * 0.01) lo++;
+      acc = 0; while (hi > 0 && (acc += hist[hi]) < n * 0.25) hi--; // paper is the bright majority
+      if (hi - lo < 30) { lo = 0; hi = 255; }
+      for (var j = 0; j < px.length; j += 4) { var val = Math.max(0, Math.min(255, (px[j] - lo) * 255 / (hi - lo))); px[j] = px[j + 1] = px[j + 2] = val; }
+      g.putImageData(data, 0, 0);
+    }
+    var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), w: c.width, h: c.height };
+  }
+  async function filesToPdf(files, cleanUp) {
+    var out = await L.PDFDocument.create();
+    for (var i = 0; i < files.length; i++) {
+      var file = files[i];
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+        var src = await L.PDFDocument.load(new Uint8Array(await file.arrayBuffer()), { ignoreEncryption: true });
+        var pages = await out.copyPages(src, src.getPageIndices());
+        pages.forEach(function (pg) { out.addPage(pg); });
+      } else {
+        var j = await imageToJpeg(file, cleanUp), img = await out.embedJpg(j.bytes);
+        var W = 612, H = 792, landscape = j.w > j.h; if (landscape) { W = 792; H = 612; }
+        var sc = Math.min((W - 36) / j.w, (H - 36) / j.h);
+        var page = out.addPage([W, H]);
+        page.drawImage(img, { x: (W - j.w * sc) / 2, y: (H - j.h * sc) / 2, width: j.w * sc, height: j.h * sc });
+      }
+    }
+    return out.save();
+  }
+
+  return {
+    b64ToBytes: b64ToBytes, bytesToB64: bytesToB64,
+    fillApplication: fillApplication, fillW4: fillW4, fillDE4: fillDE4, fillIT4: fillIT4, fillI9: fillI9, filesToPdf: filesToPdf
+  };
+})();
+</script>
+
+<script>
+/* ==================================================================
+   Spanish translation of the on-screen form (the PDFs stay in English).
+   Every English text on the page is swapped for its Spanish version when
+   the person picks Español, including text added later (errors, status).
+   ================================================================== */
+var I18N = (function () {
+  var ES = {"New employee paperwork": "Documentos para nuevos empleados", "= required": "= obligatorio", "Back": "Atrás", "Next": "Siguiente", "Submit": "Enviar", "Submit my forms": "Enviar mis formularios", "Looks good - Submit": "Todo bien: Enviar", "Start over": "Empezar de nuevo", "Welcome back! Your answers were saved on this phone, so you can pick up where you left off.": "¡Bienvenido de nuevo! Sus respuestas se guardaron en este teléfono, así que puede seguir donde se quedó.", "For safety, please type your Social Security number, sign again and re-add any document photos.": "Por seguridad, escriba otra vez su número de Seguro Social, vuelva a firmar y vuelva a agregar las fotos de sus documentos.", "Please finish the highlighted question.": "Por favor complete la pregunta marcada.", "(optional)": "(opcional)", "Yes": "Sí", "No": "No", "Choose...": "Elija...", "Language": "Idioma", "Work location": "Lugar de trabajo", "About you": "Sus datos", "Application": "Solicitud", "Work history": "Historial de trabajo", "References": "Referencias", "W-4 (tax withholding)": "W-4 (retención de impuestos)", "State tax withholding": "Retención de impuestos estatales", "I-9 (work eligibility)": "I-9 (elegibilidad para trabajar)", "Upload your I-9 documents": "Suba sus documentos para el I-9", "Review & sign": "Revisar y firmar", "Preview your forms": "Vista previa de sus formularios", "Done": "Listo", "Where are you applying?": "¿Dónde está solicitando trabajo?", "This makes sure you get the right state tax form.": "Así recibe el formulario de impuestos estatales correcto.", "Which state will you work in?": "¿En qué estado va a trabajar?", "California": "California", "Ohio": "Ohio", "You only type this once. It goes on every form. Use your legal name, the way it appears on your Social Security card.": "Solo lo escribe una vez y se pone en todos los formularios. Use su nombre legal, tal como aparece en su tarjeta de Seguro Social.", "Legal first name": "Nombre legal", "Middle name": "Segundo nombre", "Legal last name": "Apellido(s) legal(es)", "Other last names used": "Otros apellidos que ha usado", "(optional, e.g. maiden name)": "(opcional, por ejemplo apellido de soltera)", "Home address": "Domicilio", "Street address": "Calle y número", "Apt #": "Apto. #", "City": "Ciudad", "State": "Estado", "ZIP code": "Código postal", "Contact & ID": "Contacto e identificación", "Cell phone": "Teléfono celular", "Home phone": "Teléfono de casa", "Work phone": "Teléfono del trabajo", "Email": "Correo electrónico", "Date of birth": "Fecha de nacimiento", "Social Security number": "Número de Seguro Social", "Employment application": "Solicitud de empleo", "Answer each question. Extra boxes appear only when they're needed.": "Conteste cada pregunta. Las casillas adicionales aparecen solo cuando se necesitan.", "Have you ever worked under, or used, another name?": "¿Alguna vez ha trabajado con otro nombre o ha usado otro nombre?", "What name?": "¿Qué nombre?", "Do you know anyone who works at Workforce Solution now?": "¿Conoce a alguien que trabaje ahora en Workforce Solution?", "Name(s) and department(s)": "Nombre(s) y departamento(s)", "Have you ever worked for Workforce Solution before?": "¿Ha trabajado antes para Workforce Solution?", "When?": "¿Cuándo?", "Position title": "Puesto", "Manager's name": "Nombre del gerente", "How did you hear about us?": "¿Cómo se enteró de nosotros?", "(pick all that apply)": "(marque todas las que correspondan)", "Workforce Solutions website": "Sitio web de Workforce Solutions", "Other website": "Otro sitio web", "Advertisement": "Anuncio", "Employee referral": "Recomendación de un empleado", "Agency": "Agencia", "College": "Universidad", "Self": "Por mi cuenta", "Other": "Otro", "Who or what referred you?": "¿Quién o qué lo recomendó?", "Are you 18 or older?": "¿Tiene 18 años o más?", "If hired, can you show proof of your identity and your right to work in the U.S.?": "Si lo contratan, ¿puede mostrar prueba de su identidad y de su derecho a trabajar en EE. UU.?", "Do you need any accommodation to take part in interviewing or hiring?": "¿Necesita alguna adaptación para participar en la entrevista o la contratación?", "Please describe": "Por favor describa", "Are you under any contract or obligation that would stop you from working for us or our affiliates?": "¿Tiene algún contrato u obligación que le impida trabajar para nosotros o nuestras afiliadas?", "(send HR a copy of any written agreement)": "(envíe a Recursos Humanos una copia de cualquier acuerdo por escrito)", "Job you want": "Trabajo que busca", "Position": "Puesto", "Date available": "Fecha en que puede empezar", "Minimum pay wanted": "Pago mínimo que desea", "Type of work": "Tipo de trabajo", "Full time": "Tiempo completo", "Part time": "Medio tiempo", "Temporary": "Temporal", "Internship / co-op": "Prácticas / co-op", "Why are you choosing to make a career change at this time?": "¿Por qué decidió cambiar de carrera en este momento?", "Why are you interested in working at Workforce Solutions?": "¿Por qué le interesa trabajar en Workforce Solutions?", "List up to 4 jobs, most recent first, going back up to 10 years. Military service or volunteer work counts too. Please write a short job description. Don't just put \"see resume.\"": "Anote hasta 4 trabajos, empezando por el más reciente, de los últimos 10 años como máximo. El servicio militar o el trabajo voluntario también cuentan. Escriba una breve descripción de cada trabajo. No ponga solo \"ver currículum\".", "May we contact your current employer to verify?": "¿Podemos comunicarnos con su empleador actual para verificar?", "Job 1 (most recent)": "Trabajo 1 (el más reciente)", "Job 2": "Trabajo 2", "Job 3": "Trabajo 3", "Job 4": "Trabajo 4", "Company name": "Nombre de la empresa", "Company address": "Dirección de la empresa", "Company phone": "Teléfono de la empresa", "From (month/year)": "Desde (mes/año)", "To (month/year)": "Hasta (mes/año)", "I still work here": "Todavía trabajo aquí", "Your job title": "Su puesto", "Supervisor name & title": "Nombre y puesto del supervisor", "Starting pay": "Pago inicial", "Ending pay": "Pago final", "Bonuses / commissions": "Bonos / comisiones", "Paid hourly": "Pago por hora", "Paid annual salary": "Salario anual", "Reason for leaving": "Motivo de salida", "Job description": "Descripción del trabajo", "+ Add another job": "+ Agregar otro trabajo", "List 3 people who aren't related to you and know your work from the last 5 years. At least 2 should be former managers or supervisors.": "Anote 3 personas que no sean sus familiares y que conozcan su trabajo de los últimos 5 años. Al menos 2 deben ser antiguos gerentes o supervisores.", "Reference 1": "Referencia 1", "Reference 2": "Referencia 2", "Reference 3": "Referencia 3", "Name": "Nombre", "Job title": "Puesto", "Company": "Empresa", "Home": "Casa", "Work": "Trabajo", "City, state, ZIP": "Ciudad, estado, código postal", "Phone": "Teléfono", "Cell": "Celular", "Years known": "Años de conocerse", "Did you report to this person?": "¿Le reportaba a esta persona?", "Form W-4: tax withholding": "Formulario W-4: retención de impuestos", "Your answers go onto the official 2026 IRS Form W-4, exactly as the IRS publishes it. Your name, address and SSN from page 1 are already filled in. Not sure what to pick? Try the IRS estimator at": "Sus respuestas se pasan al Formulario W-4 oficial del IRS de 2026, tal como lo publica el IRS (en inglés). Su nombre, dirección y número de Seguro Social ya están llenos. ¿No sabe qué elegir? Pruebe el estimador del IRS en", "Step 1(c): Filing status": "Paso 1(c): Estado civil para la declaración", "Single or Married filing separately": "Soltero(a) o casado(a) que declara por separado", "Married filing jointly or Qualifying surviving spouse": "Casado(a) que declara en conjunto o cónyuge sobreviviente que reúne los requisitos", "Head of household (only if you're unmarried and pay more than half the cost of keeping up a home for yourself and a qualifying person)": "Jefe(a) de familia (solo si no está casado(a) y paga más de la mitad del costo de mantener un hogar para usted y una persona que reúne los requisitos)", "Step 2(c): Only two jobs in total (yours + your spouse's if filing jointly)? Check this box on both W-4s.": "Paso 2(c): ¿Solo hay dos trabajos en total (el suyo y el de su cónyuge si declaran en conjunto)? Marque esta casilla en ambos W-4.", "Yes, check the Step 2(c) box": "Sí, marcar la casilla del Paso 2(c)", "Step 3: Dependents": "Paso 3: Dependientes", "(only if your total income is $200,000 or less, or $400,000 or less if married filing jointly)": "(solo si su ingreso total es de $200,000 o menos, o de $400,000 o menos si es casado(a) que declara en conjunto)", "Qualifying children under 17": "Hijos que califican menores de 17 años", "Other dependents": "Otros dependientes", "Other credits ($)": "Otros créditos ($)", "Step 4: Other adjustments": "Paso 4: Otros ajustes", "4(a) Other income, not from jobs ($/year)": "4(a) Otros ingresos que no son de trabajo ($/año)", "4(b) Deductions ($/year)": "4(b) Deducciones ($/año)", "4(c) Extra withholding ($ per pay period)": "4(c) Retención adicional ($ por período de pago)", "Exempt from withholding?": "¿Exento(a) de retención?", "I claim exemption for 2026 and meet both conditions (see W-4 page 2)": "Reclamo la exención para 2026 y cumplo ambas condiciones (vea la página 2 del W-4)", "California Form DE 4: state tax withholding": "Formulario DE 4 de California: retención de impuestos estatales", "California uses its own form for state income tax. Your answers go onto the official EDD Form DE 4. If you don't turn one in, your employer has to withhold as if you are single with zero allowances.": "California usa su propio formulario para el impuesto estatal sobre el ingreso. Sus respuestas se pasan al Formulario DE 4 oficial del EDD (en inglés). Si no lo entrega, su empleador tiene que retener como si usted fuera soltero(a) sin ninguna exención.", "Filing status": "Estado civil para la declaración", "Single, or Married with two or more incomes": "Soltero(a), o casado(a) con dos o más ingresos", "Married (one income)": "Casado(a) (un solo ingreso)", "Head of Household": "Jefe(a) de familia", "Worksheet A: regular allowances": "Hoja de trabajo A: exenciones regulares", "Allowance for yourself": "Exención para usted", "Allowance for your spouse (only if your spouse doesn't claim it on their own DE 4)": "Exención para su cónyuge (solo si su cónyuge no la reclama en su propio DE 4)", "You are blind": "Usted es ciego(a)", "Your spouse is blind (only if not claimed on their own DE 4)": "Su cónyuge es ciego(a) (solo si no lo reclama en su propio DE 4)", "Dependents (not you or your spouse)": "Dependientes (sin contarle a usted ni a su cónyuge)", "1b. Allowances for estimated deductions": "1b. Exenciones por deducciones estimadas", "(optional, Worksheet B)": "(opcional, Hoja de trabajo B)", "2. Extra amount withheld each paycheck ($)": "2. Cantidad adicional retenida en cada cheque ($)", "Exemption from withholding": "Exención de retención", "(most people leave these unchecked)": "(la mayoría de las personas no marca estas casillas)", "3. I claim exemption from withholding for 2026 and meet both conditions (see DE 4 page 2)": "3. Reclamo la exención de retención para 2026 y cumplo ambas condiciones (vea la página 2 del DE 4)", "4. I am not subject to California withholding (military spouse rules)": "4. No estoy sujeto(a) a la retención de California (reglas para cónyuges de militares)", "Ohio Form IT 4: state tax withholding": "Formulario IT 4 de Ohio: retención de impuestos estatales", "Ohio requires every employee to fill out the IT 4. Your answers go onto the official Ohio IT 4. If you don't turn one in, your employer has to withhold as if you claim zero exemptions.": "Ohio exige que todo empleado llene el IT 4. Sus respuestas se pasan al IT 4 oficial de Ohio (en inglés). Si no lo entrega, su empleador tiene que retener como si usted no reclamara ninguna exención.", "School district where you live": "Distrito escolar donde vive", "School district number (4 digits)": "Número del distrito escolar (4 dígitos)", "Don't know it? Look up your home address in": "¿No lo sabe? Busque su domicilio en", "The Finder at tax.ohio.gov": "The Finder en tax.ohio.gov", "1. Can someone else claim you as a dependent on their Ohio tax return?": "1. ¿Puede otra persona reclamarlo(a) como dependiente en su declaración de impuestos de Ohio?", "2. Are you married, and does your spouse file a joint Ohio return with you?": "2. ¿Está casado(a) y su cónyuge presenta con usted una declaración conjunta de Ohio?", "3. Number of dependents": "3. Número de dependientes", "5. Extra Ohio tax withheld each paycheck ($)": "5. Impuesto adicional de Ohio retenido en cada cheque ($)", "Section III: withholding waiver": "Sección III: exención de retención", "(most people pick \"None\")": "(la mayoría elige \"Ninguna\")", "None - withhold Ohio tax from my pay": "Ninguna: retener el impuesto de Ohio de mi pago", "I am a full-year resident of Indiana, Kentucky, Michigan, Pennsylvania, or West Virginia": "Soy residente todo el año de Indiana, Kentucky, Michigan, Pensilvania o Virginia Occidental", "I am a resident military servicemember stationed outside Ohio on active duty orders": "Soy militar residente destacado(a) fuera de Ohio con órdenes de servicio activo", "I am a nonresident military servicemember stationed in Ohio due to military orders": "Soy militar no residente destacado(a) en Ohio por órdenes militares", "I am a nonresident civilian spouse of a servicemember, in Ohio only because of my spouse's orders": "Soy cónyuge civil no residente de un(a) militar y estoy en Ohio solo por las órdenes de mi cónyuge", "I am exempt from Ohio withholding under R.C. 5747.06(A)(1) through (6)": "Estoy exento(a) de la retención de Ohio según R.C. 5747.06(A)(1) a (6)", "Form I-9, Section 1": "Formulario I-9, Sección 1", "Your answers go onto the official Form I-9 (edition 01/20/25), exactly as USCIS publishes it. You fill in Section 1. On or before your first day, bring your original ID documents to HR. HR completes Section 2 after looking at them.": "Sus respuestas se pasan al Formulario I-9 oficial (edición 01/20/25), tal como lo publica USCIS (en inglés). Usted llena la Sección 1. A más tardar su primer día, lleve sus documentos de identidad originales a Recursos Humanos. Recursos Humanos llena la Sección 2 después de revisarlos.", "I attest, under penalty of perjury, that I am (check one):": "Declaro, bajo pena de perjurio, que soy (marque una opción):", "1. A citizen of the United States": "1. Ciudadano(a) de los Estados Unidos", "2. A noncitizen national of the United States": "2. Nacional no ciudadano(a) de los Estados Unidos", "3. A lawful permanent resident": "3. Residente permanente legal", "4. A noncitizen (other than 2 and 3) authorized to work": "4. No ciudadano(a) (distinto de 2 y 3) autorizado(a) para trabajar", "USCIS or A-Number": "Número de USCIS o número A", "Work authorization expires": "La autorización de empleo vence", "No expiration date (N/A)": "No tiene fecha de vencimiento (N/A)", "Give ONE of these:": "Dé UNO de estos:", "USCIS A-Number": "Número A de USCIS", "Form I-94 Admission Number": "Número de admisión del Formulario I-94", "Foreign passport number": "Número de pasaporte extranjero", "Number": "Número", "Country of issuance": "País que lo emitió", "Did someone help you fill this out or translate it? Tell HR. They'll complete the preparer/translator page (Supplement A) on paper, because the I-9 doesn't allow that page to be signed electronically.": "¿Alguien le ayudó a llenarlo o a traducirlo? Dígaselo a Recursos Humanos. Ellos llenarán en papel la página del preparador/traductor (Suplemento A), porque el I-9 no permite firmar esa página electrónicamente.", "These documents show": "Estos documentos muestran", "who you are": "quién es usted", "and that you are": "y que usted está", "allowed to work in the U.S.": "autorizado(a) para trabajar en EE. UU.", "The rules are the same in California and Ohio.": "Las reglas son las mismas en California y Ohio.", "You choose": "Usted elige", "which documents to use from the official I-9 lists below.": "qué documentos usar de las listas oficiales del I-9 que aparecen abajo.", "Take a clear photo of each one (front and back if both sides have information), or upload a PDF. Documents must be unexpired originals, not photocopies.": "Tome una foto clara de cada uno (por delante y por detrás si ambos lados tienen información), o suba un PDF. Los documentos deben ser originales vigentes, no fotocopias.", "Which documents will you use?": "¿Qué documentos va a usar?", "One document from List A": "Un documento de la Lista A", "One from List B + one from List C": "Uno de la Lista B + uno de la Lista C", "I'll bring my original documents to HR instead": "Mejor llevaré mis documentos originales a Recursos Humanos", "See the document lists": "Ver las listas de documentos", "List A": "Lista A", "List B": "Lista B", "List C": "Lista C", "(proves identity": "(prueba la identidad", "and": "y", "work authorization, so one is enough), for example:": "la autorización de empleo, así que uno basta), por ejemplo:", "(proves identity), for example:": "(prueba la identidad), por ejemplo:", "(proves work authorization), for example:": "(prueba la autorización de empleo), por ejemplo:", "U.S. passport or U.S. passport card": "Pasaporte de EE. UU. o tarjeta pasaporte de EE. UU.", "Permanent Resident Card (\"green card\", Form I-551)": "Tarjeta de Residente Permanente (\"green card\", Formulario I-551)", "Employment Authorization Document with photo (Form I-766)": "Documento de Autorización de Empleo con foto (Formulario I-766)", "Foreign passport with Form I-94 or a temporary I-551 stamp": "Pasaporte extranjero con Formulario I-94 o sello temporal I-551", "Driver's license or state ID card (any U.S. state, including California or Ohio)": "Licencia de manejo o tarjeta de identificación estatal (de cualquier estado de EE. UU., incluidos California y Ohio)", "School ID or voter registration card": "Identificación escolar o tarjeta de registro de votante", "U.S. military card or draft record": "Tarjeta militar de EE. UU. o registro de reclutamiento", "Social Security card (one without a work restriction)": "Tarjeta de Seguro Social (sin restricción de trabajo)", "Birth certificate issued by a U.S. state, county or city": "Acta de nacimiento emitida por un estado, condado o ciudad de EE. UU.", "U.S. Citizen ID Card or certain DHS documents": "Tarjeta de identificación de ciudadano de EE. UU. o ciertos documentos del DHS", "The full official lists are on the last page of Form I-9 and at": "Las listas oficiales completas están en la última página del Formulario I-9 y en", "Your List A document": "Su documento de la Lista A", "Your List B document (identity)": "Su documento de la Lista B (identidad)", "Your List C document (work authorization)": "Su documento de la Lista C (autorización de empleo)", "+ Add photo or PDF": "+ Agregar foto o PDF", "Remove": "Quitar", "On or before your first day, HR still needs to": "A más tardar su primer día, Recursos Humanos todavía necesita", "see your original documents in person": "ver sus documentos originales en persona", ". Uploading photos here does not replace that. Your photos are saved privately to your HR file.": ". Subir fotos aquí no reemplaza eso. Sus fotos se guardan de forma privada en su expediente de Recursos Humanos.", "Please add a photo of your List A document.": "Agregue una foto de su documento de la Lista A.", "Please add a photo of your List B document.": "Agregue una foto de su documento de la Lista B.", "Please add a photo of your List C document.": "Agregue una foto de su documento de la Lista C.", "Please choose how you will provide your I-9 documents.": "Elija cómo va a entregar sus documentos para el I-9.", "Draw your signature below with your finger or mouse. It goes only on the forms you check below.": "Dibuje su firma abajo con el dedo o el ratón. Solo se pone en los formularios que marque abajo.", "Your signature": "Su firma", "Sign above": "Firme arriba", "Clear": "Borrar", "Your full legal name": "Su nombre legal completo", "(filled in for you, so check it)": "(ya está lleno, revíselo)", "Application:": "Solicitud:", "Form W-4:": "Formulario W-4:", "California DE 4:": "DE 4 de California:", "Ohio IT 4:": "IT 4 de Ohio:", "Form I-9:": "Formulario I-9:", "I certify that all of the information in my application is true and correct, and I have read and agree to the Applicant's Statement, the Background Check Notice and the I-9 Notice. I sign the application electronically.": "Certifico que toda la información de mi solicitud es verdadera y correcta, y que he leído y acepto la Declaración del Solicitante, el Aviso de Verificación de Antecedentes y el Aviso del I-9. Firmo la solicitud electrónicamente.", "Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. I sign my W-4 electronically.": "Bajo pena de perjurio, declaro que, a mi leal saber y entender, este certificado es verdadero, correcto y completo. Firmo mi W-4 electrónicamente.", "Under penalty of perjury, I certify that the number of withholding allowances claimed on this certificate does not exceed the number to which I am entitled or, if claiming exemption from withholding, that I am entitled to claim the exempt status. I sign my DE 4 electronically.": "Bajo pena de perjurio, certifico que el número de exenciones de retención reclamadas en este certificado no excede el número al que tengo derecho o, si reclamo la exención de retención, que tengo derecho a reclamar ese estado de exención. Firmo mi DE 4 electrónicamente.", "Under penalties of perjury, I declare that, to the best of my knowledge and belief, the information is true, correct and complete. I sign my IT 4 electronically.": "Bajo pena de perjurio, declaro que, a mi leal saber y entender, la información es verdadera, correcta y completa. Firmo mi IT 4 electrónicamente.", "I am aware that federal law provides for imprisonment and/or fines for false statements, or the use of false documents, in connection with the completion of this form. I attest, under penalty of perjury, that the information I entered in Section 1 is true and correct. I sign Section 1 electronically.": "Sé que la ley federal establece cárcel y/o multas por declaraciones falsas o por el uso de documentos falsos al llenar este formulario. Declaro, bajo pena de perjurio, que la información que anoté en la Sección 1 es verdadera y correcta. Firmo la Sección 1 electrónicamente.", "Please draw your signature in the box.": "Dibuje su firma en el recuadro.", "Please type your Social Security number again.": "Escriba otra vez su número de Seguro Social.", "Want to see your forms before you send them?": "¿Quiere ver sus formularios antes de enviarlos?", "Preview my forms": "Ver mis formularios", "You are signing the official English forms. The Spanish on this page is a translation to help you.": "Usted está firmando los formularios oficiales en inglés. El español de esta página es una traducción para ayudarle.", "This is exactly how your forms will be saved, one after another. Need to fix something? Press": "Así se guardarán exactamente sus formularios, uno tras otro. ¿Necesita corregir algo? Presione", ". Nothing is sent until you press": ". No se envía nada hasta que presione", "Still getting your forms ready...": "Todavía estamos preparando sus formularios...", "Loading...": "Cargando...", "Open full size": "Abrir en tamaño completo", "to zoom in.": "para ampliar.", " Scroll down to see all of them, or tap a form name to jump to it.": " Desplácese hacia abajo para verlos todos, o toque el nombre de un formulario para ir a él.", "Scroll down to see all of them, or tap a form name to jump to it.": "Desplácese hacia abajo para verlos todos, o toque el nombre de un formulario para ir a él.", "Everything look right? Press": "¿Todo se ve bien? Presione", "Preview is not available on this device, but your forms are ready. Press Submit.": "La vista previa no funciona en este dispositivo, pero sus formularios están listos. Presione Enviar.", "W-4": "W-4", "California DE 4": "DE 4 de California", "Ohio IT 4": "IT 4 de Ohio", "I-9": "I-9", "I-9 documents": "Documentos del I-9", "Saving your forms...": "Guardando sus formularios...", "Filling in your forms. Keep this page open.": "Llenando sus formularios. Deje esta página abierta.", "Getting the blank forms...": "Obteniendo los formularios en blanco...", "Filling in the application...": "Llenando la solicitud...", "Filling in the W-4...": "Llenando el W-4...", "Filling in the DE 4...": "Llenando el DE 4...", "Filling in the IT 4...": "Llenando el IT 4...", "Filling in the I-9...": "Llenando el I-9...", "Adding your document photos...": "Agregando las fotos de sus documentos...", "Sending to HR...": "Enviando a Recursos Humanos...", "All done, thank you!": "¡Listo, gracias!", "Your forms were sent to Workforce Solution HR. You can close this page.": "Sus formularios se enviaron a Recursos Humanos de Workforce Solution. Puede cerrar esta página.", "For your I-9: bring your original ID documents (for example a passport, or a driver's license plus Social Security card) on or before your first day.": "Para su I-9: lleve sus documentos de identidad originales (por ejemplo, un pasaporte, o una licencia de manejo y su tarjeta de Seguro Social) a más tardar su primer día.", "Want a copy for yourself?": "¿Quiere una copia para usted?", "Download a copy (ZIP)": "Descargar una copia (ZIP)", "This file has your Social Security number in it. Keep it somewhere private, and don't save it on a shared phone or computer.": "Este archivo contiene su número de Seguro Social. Guárdelo en un lugar privado y no lo guarde en un teléfono o computadora compartidos.", "Sorry, the download did not work on this device.": "Lo sentimos, la descarga no funcionó en este dispositivo.", "Something went wrong": "Algo salió mal", "Try again": "Intentar de nuevo"};
+  var RX = [
+    [/^Step (\d+) of (\d+): (.+)$/, function (m) { return 'Paso ' + m[1] + ' de ' + m[2] + ': ' + (ES[m[3]] || m[3]); }],
+    [/^This puts \$([\d,.]+) on line 3 \(\$2,200 per child \+ \$500 per other dependent \+ other credits\)\.$/, function (m) { return 'Esto pone $' + m[1] + ' en la línea 3 ($2,200 por cada hijo + $500 por cada otro dependiente + otros créditos).'; }],
+    [/^Line 1a: (\d+) regular allowances\. Line 1c total: (\d+)\.$/, function (m) { return 'Línea 1a: ' + m[1] + ' exenciones regulares. Total de la línea 1c: ' + m[2] + '.'; }],
+    [/^Line 4 total exemptions: (\d+)\.$/, function (m) { return 'Línea 4, total de exenciones: ' + m[1] + '.'; }],
+    [/^You have (\d+) items to check\.$/, function (m) { return 'Tiene ' + m[1] + ' documentos que revisar.'; }],
+    [/^That's all (\d+) items\.$/, function (m) { return 'Esos son los ' + m[1] + ' documentos.'; }],
+    [/^(\d+) of (\d+): (.+)$/, function (m) { return m[1] + ' de ' + m[2] + ': ' + (ES[m[3]] || m[3]); }],
+    [/^(\d+) pages?\.$/, function (m) { return m[1] + (m[1] === '1' ? ' página.' : ' páginas.'); }],
+    [/^Sending form (\d+) of (\d+)\.\.\.$/, function (m) { return 'Enviando el formulario ' + m[1] + ' de ' + m[2] + '...'; }],
+    [/^Could not show the preview: (.*)\. You can still submit\.$/, function (m) { return 'No se pudo mostrar la vista previa: ' + m[1] + '. Aun así puede enviar.'; }],
+    [/^(.*) is too large \(15 MB max\)\.$/, function (m) { return m[1] + ' es demasiado grande (máximo 15 MB).'; }],
+    [/^(\d+)\. (.+)$/, function (m) { return ES[m[2]] ? m[1] + '. ' + ES[m[2]] : null; }]
+  ];
+  var lang = 'en', changed = [];
+  function tx(k) {
+    if (Object.prototype.hasOwnProperty.call(ES, k)) return ES[k];
+    for (var i = 0; i < RX.length; i++) { var m = k.match(RX[i][0]); if (m) { var r = RX[i][1](m); if (r != null) return r; } }
+    return null;
+  }
+  function skip(n) { var p = n.parentElement; return !p || p.closest('script,style,textarea,.notr'); }
+  function node(n) {
+    if (lang !== 'es' || skip(n)) return;
+    var raw = n.nodeValue, k = raw.replace(/\s+/g, ' ').trim(); if (!k || !/[A-Za-z]/.test(k)) return;
+    var t = tx(k); if (t == null || t === k) return;
+    var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    var es = lead + t + trail; changed.push([n, raw, es]); n.nodeValue = es;
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return node(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(node);
+  }
+  var obs = new MutationObserver(function (muts) {
+    if (lang !== 'es') return;
+    muts.forEach(function (m) {
+      if (m.type === 'characterData') node(m.target);
+      else m.addedNodes.forEach(function (a) { walk(a); });
+    });
+  });
+  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  function set(l) {
+    l = l === 'es' ? 'es' : 'en';
+    if (l === lang) return;
+    lang = l; document.documentElement.lang = l;
+    if (l === 'es') walk(document.body);
+    else { changed.forEach(function (c) { if (c[0].nodeValue === c[2]) c[0].nodeValue = c[1]; }); changed = []; }
+    document.querySelectorAll('.langtog button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
+  }
+  return { set: set, get: function () { return lang; }, tx: function (s) { return lang === 'es' ? (tx(s) || s) : s; } };
+})();
+</script>
+
+<script>
+/* Workforce Solution logos (California = Workforce Solution LLC, Ohio = Workforce Solution of Ohio LLC) */
+window.WFS_LOGOS = {"ca": "data:image/jpeg;base64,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U891ZofJZppmtRRRUGgUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABiiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKD0oooA+bP2zde0uH4W/wBlS39supT39u8dqZV81lBYltuc4A79K6H4V/G74dWfw18K211400O1urbTYIZoJ7xI5I3VAGUqTkEEV6tqfg/w7rN213qOg6XeXRUKZrm0jkcqOg3EE4FUv+Fc+Dsj/ik9C/8ABfF/8TWvPFwUGZckudyRw/gv4y2Hjnxb4nvdO1O0TwHoFtDA19MVSOe6dizOHbGEVAB7ls+lfPf7Knj7wn4T8VePZda8QadpseoOklvJdzrGsqiWUnBJ9GU496+yU8H+HYtOm05NB0tdPmcSSWotI/KdhjDFMYJGByfQVSPw78Hnr4V0M/XT4v8A4mnGpBKStuKVObad9jznxp8f/D88mj+H/BHiHT9T8S63f29pCbRlnS3RpB5kj9uEDYHUn6V5J8X9D1X4IfHSy+LGn2M154Yv5P8AiYrCM+SzrslU9huADqTgbgQccV9U2Pgjwzpt1FdWXh3SLa5iO6OWGyjR0OOoIXIrbuLeG6heGeKOWGQFWjdQysPQg9RUxqxi9Fp1HKnKW716Hnmm/H34a6low1WPxposVqE3sLi5WKVPYxthgfbFT/Dvx/efEW/1PVLDT2g8GRqkOn3tzG0c1/ICfMlVT0hHyqpIyxBPSrCfB/4fQ6it8ngnw+t2DuEgsI8g+o4xXcRosaKiKFVRgADAA9KluPQpKXU//9k=", "oh": "data:image/jpeg;base64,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"};
+</script>
+
+<script>
+var FORMS = ((function () { var a = ['application', 'w4', 'i9'], f = (new URLSearchParams(location.search).get('forms') || '').toLowerCase().split(',').filter(function (x) { return a.indexOf(x) > -1; }); return f.length ? f.join(',') : null; })() || 'application,w4,i9').split(',');
+var STATES = ['AK','AL','AR','AS','AZ','CA','CO','CT','DC','DE','FL','GA','GU','HI','IA','ID','IL','IN','KS','KY','LA','MA','MD','ME','MI','MN','MO','MP','MS','MT','NC','ND','NE','NH','NJ','NM','NV','NY','OH','OK','OR','PA','PR','RI','SC','SD','TN','TX','UT','VA','VI','VT','WA','WI','WV','WY'];
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+function server(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (window.google && google.script && google.script.run) // running inside Google Apps Script
+    return new Promise(function (res, rej) { google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null, args); });
+  // running on the public web page: talk to the same Apps Script through its JSON API (no Google sign-in, no cookies)
+  return fetch(window.WFS_API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('The server did not answer (' + r.status + '). Please try again.'); return r.json(); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error || 'Server error'); return j.result; });
+}
+
+// ---- states
+$('#stateSel').innerHTML = '<option value="">Choose...</option>' + STATES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+$('#stateSel').value = 'CA';
+
+// ---- repeating blocks
+var empCount = 0;
+function addEmployer() {
+  if (empCount >= 4) return;
+  var i = empCount++, req = i === 0 ? 'required' : '';
+  var div = document.createElement('div'); div.className = 'sub';
+  div.innerHTML = '<h4>Job ' + (i + 1) + (i === 0 ? ' (most recent)' : '') + '</h4><div class="grid">' +
+    '<div><label>Company name</label><input type="text" data-k="app.employers.' + i + '.company" ' + req + '></div>' +
+    '<div style="grid-column:span 2"><label>Company address</label><input type="text" data-k="app.employers.' + i + '.address"></div>' +
+    '<div><label>Company phone</label><input type="tel" data-k="app.employers.' + i + '.phone"></div>' +
+    '<div><label>From (month/year)</label><input type="month" data-k="app.employers.' + i + '.from" ' + req + '></div>' +
+    '<div><label>To (month/year)</label><input type="month" data-k="app.employers.' + i + '.to"></div>' +
+    '<div class="choices" style="align-items:end"><label><input type="checkbox" data-k="app.employers.' + i + '.current" value="1">I still work here</label></div>' +
+    '<div><label>Your job title</label><input type="text" data-k="app.employers.' + i + '.title" ' + req + '></div>' +
+    '<div><label>Supervisor name & title</label><input type="text" data-k="app.employers.' + i + '.supervisor"></div>' +
+    '<div class="payhist"><label>Starting pay</label><input type="text" data-k="app.employers.' + i + '.startPay"></div>' +
+    '<div class="payhist"><label>Ending pay</label><input type="text" data-k="app.employers.' + i + '.endPay"></div>' +
+    '<div class="payhist"><label>Bonuses / commissions</label><input type="text" data-k="app.employers.' + i + '.bonus"></div>' +
+    '</div><div class="choices payhist" style="margin-top:8px"><label><input type="radio" name="pt' + i + '" data-k="app.employers.' + i + '.payType" value="hourly">Paid hourly</label><label><input type="radio" name="pt' + i + '" data-k="app.employers.' + i + '.payType" value="annual">Paid annual salary</label></div>' +
+    '<div style="margin-top:8px"><label>Reason for leaving</label><input type="text" data-k="app.employers.' + i + '.reason"></div>' +
+    '<div style="margin-top:8px"><label>Job description</label><textarea data-k="app.employers.' + i + '.description" ' + req + '></textarea></div>';
+  $('#employers').appendChild(div);
+  if (empCount >= 4) $('#addEmp').classList.add('hidden');
+  if (typeof markRequired === 'function') markRequired();
+}
+function addRefs() {
+  for (var i = 0; i < 3; i++) {
+    var req = i < 2 ? 'required' : '';
+    var div = document.createElement('div'); div.className = 'sub';
+    div.innerHTML = '<h4>Reference ' + (i + 1) + (i === 2 ? ' <span class="opt">(optional)</span>' : '') + '</h4><div class="grid">' +
+      '<div><label>Name</label><input type="text" data-k="app.references.' + i + '.name" ' + req + '></div>' +
+      '<div><label>Job title</label><input type="text" data-k="app.references.' + i + '.title"></div>' +
+      '<div><label>Company</label><input type="text" data-k="app.references.' + i + '.company"></div>' +
+      '<div style="grid-column:span 2"><label>Street address</label><input type="text" data-k="app.references.' + i + '.address"></div>' +
+      '<div class="choices" style="align-items:end"><label><input type="radio" name="ra' + i + '" data-k="app.references.' + i + '.addressType" value="home">Home</label><label><input type="radio" name="ra' + i + '" data-k="app.references.' + i + '.addressType" value="work">Work</label></div>' +
+      '<div><label>City, state, ZIP</label><input type="text" data-k="app.references.' + i + '.cityStateZip"></div>' +
+      '<div><label>Phone</label><input type="tel" data-k="app.references.' + i + '.phone" ' + req + '></div>' +
+      '<div class="choices" style="align-items:end"><label><input type="radio" name="rp' + i + '" data-k="app.references.' + i + '.phoneType" value="home">Home</label><label><input type="radio" name="rp' + i + '" data-k="app.references.' + i + '.phoneType" value="cell">Cell</label></div>' +
+      '<div><label>Email</label><input type="email" data-k="app.references.' + i + '.email"></div>' +
+      '<div><label>Years known</label><input type="text" data-k="app.references.' + i + '.years"></div></div>' +
+      '<div class="choices" style="margin-top:8px"><span style="align-self:center;font-size:14px;font-weight:600">Did you report to this person?</span><label><input type="radio" name="rr' + i + '" data-k="app.references.' + i + '.reported" value="yes">Yes</label><label><input type="radio" name="rr' + i + '" data-k="app.references.' + i + '.reported" value="no">No</label></div>';
+    $('#refs').appendChild(div);
+  }
+}
+addEmployer(); addRefs();
+$('#addEmp').onclick = addEmployer;
+
+// ---- agreements (one per form being signed)
+var AGREE = {
+  application: '<b>Application:</b> I certify that all of the information in my application is true and correct, and I have read and agree to the Applicant\'s Statement, the Background Check Notice and the I-9 Notice. I sign the application electronically.',
+  w4: '<b>Form W-4:</b> Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. I sign my W-4 electronically.',
+  de4: '<b>California DE 4:</b> Under penalty of perjury, I certify that the number of withholding allowances claimed on this certificate does not exceed the number to which I am entitled or, if claiming exemption from withholding, that I am entitled to claim the exempt status. I sign my DE 4 electronically.',
+  it4: '<b>Ohio IT 4:</b> Under penalties of perjury, I declare that, to the best of my knowledge and belief, the information is true, correct and complete. I sign my IT 4 electronically.',
+  i9: '<b>Form I-9:</b> I am aware that federal law provides for imprisonment and/or fines for false statements, or the use of false documents, in connection with the completion of this form. I attest, under penalty of perjury, that the information I entered in Section 1 is true and correct. I sign Section 1 electronically.'
+};
+function drawAgreements() {
+  var keep = {}; $$('.agreeBox').forEach(function (b) { keep[b.dataset.form] = b.checked; });
+  var list = FORMS.slice(); var sk = stateKey(); if (sk) list.splice(list.indexOf('w4') + 1, 0, sk);
+  setTimeout(function () { if (typeof markRequired === 'function') markRequired(); }, 0);
+  $('#agreements').innerHTML = list.map(function (f) { return '<label class="agree"><input type="checkbox" class="agreeBox" data-form="' + f + '" required' + (keep[f] ? ' checked' : '') + '><span>' + AGREE[f] + '</span></label>'; }).join('');
+}
+function stateKey() { if (FORMS.indexOf('w4') < 0) return ''; var st = getVal('job.state'); return st === 'CA' ? 'de4' : (st === 'OH' ? 'it4' : ''); }
+document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.k === 'job.state') { drawAgreements(); document.body.classList.toggle('ca', e.target.value === 'CA'); tplCache = null; } });
+
+// ---- collect values into an object
+function setPath(o, path, val) {
+  var ks = path.split('.');
+  for (var i = 0; i < ks.length - 1; i++) { var k = ks[i]; if (!(k in o)) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; }
+  o[ks[ks.length - 1]] = val;
+}
+function getVal(k) {
+  var els = $$('[data-k="' + k + '"]');
+  if (!els.length) return '';
+  var t = els[0].type;
+  if (t === 'radio') { var c = els.filter(function (e) { return e.checked; })[0]; return c ? c.value : ''; }
+  if (t === 'checkbox') {
+    if (els.length === 1) return els[0].checked;
+    return els.filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
+  }
+  return els[0].value.trim();
+}
+function collect() {
+  var data = { person: {}, app: { employers: [], references: [] }, w4: {}, i9: {}, sign: {} }, seen = {};
+  $$('[data-k]').forEach(function (el) { var k = el.dataset.k; if (seen[k]) return; seen[k] = 1; setPath(data, k, getVal(k)); });
+  data.app.employers = (data.app.employers || []).filter(function (e) { return e && e.company; });
+  data.app.references = (data.app.references || []).filter(function (r) { return r && r.name; });
+  if (data.job && data.job.state === 'CA') data.app.employers.forEach(function (e) { delete e.startPay; delete e.endPay; delete e.bonus; delete e.payType; }); // CA Labor Code 432.3: no salary history
+  return data;
+}
+
+// ---- show/hide follow-up questions
+function refreshShows() {
+  $$('[data-show]').forEach(function (el) {
+    var p = el.dataset.show.split('='), on = getVal(p[0]) === p[1];
+    el.classList.toggle('hidden', !on);
+  });
+  var k = (+getVal('w4.kids') || 0) * 2200, o = (+getVal('w4.otherDeps') || 0) * 500, oc = +getVal('w4.otherCredits') || 0;
+  $('#step3calc').textContent = (k || o || oc) ? 'This puts $' + (k + o + oc).toLocaleString() + ' on line 3 ($2,200 per child + $500 per other dependent + other credits).' : '';
+}
+document.addEventListener('input', refreshShows); document.addEventListener('change', refreshShows);
+function stateTotals() {
+  var a = (getVal('de4.self') ? 1 : 0) + (getVal('de4.spouse') ? 1 : 0) + (getVal('de4.blindSelf') ? 1 : 0) + (getVal('de4.blindSpouse') ? 1 : 0) + (+getVal('de4.deps') || 0);
+  var b = +getVal('de4.estDed') || 0;
+  if ($('#de4calc')) $('#de4calc').textContent = 'Line 1a: ' + a + ' regular allowances. Line 1c total: ' + (a + b) + '.';
+  var i1 = getVal('it4.isDependent') === 'yes' ? 0 : 1, i2 = getVal('it4.joint') === 'yes' ? 1 : 0, i3 = +getVal('it4.deps') || 0;
+  if ($('#it4calc')) $('#it4calc').textContent = 'Line 4 total exemptions: ' + (i1 + i2 + i3) + '.';
+  return { de4a: a, de4c: a + b, it4: [i1, i2, i3, i1 + i2 + i3] };
+}
+document.addEventListener('input', stateTotals); document.addEventListener('change', stateTotals);
+
+// ---- auto-fill: anything already answered is copied to the other places that ask for it.
+// A copied answer keeps updating until the person types over it themselves.
+function el(k) { return $('[data-k="' + k + '"]'); }
+document.addEventListener('input', function (e) { if (!e.isTrusted || !e.target.dataset) return; delete e.target.dataset.auto; e.target.dataset.edited = '1'; }, true);
+document.addEventListener('change', function (e) { if (!e.isTrusted || e.target.type !== 'radio') return; $$('[name="' + e.target.name + '"]').forEach(function (x) { delete x.dataset.auto; }); }, true);
+function autoText(k, value) {
+  var t = el(k); if (!t) return;
+  if (t.dataset.edited && !t.dataset.auto) return;          // person typed their own answer
+  t.value = value; t.dataset.auto = '1';
+}
+function autoRadio(name, k, value) {
+  var picked = $$('[data-k="' + k + '"]').filter(function (x) { return x.checked; })[0];
+  if (picked && !picked.dataset.auto) return;
+  var r = $('[data-k="' + k + '"][value="' + value + '"]'); if (r) { r.checked = true; r.dataset.auto = '1'; }
+}
+function autoFill() {
+  var first = getVal('person.first'), mid = getVal('person.middle'), last = getVal('person.last'), other = getVal('person.otherLastNames');
+  // full legal name on the signature page
+  autoText('sign.typedName', [first, mid, last].filter(Boolean).join(' '));
+  // other last names (I-9)  ->  "used another name?" (Application)
+  if (other) {
+    autoRadio('otherName', 'app.otherName', 'yes');
+    autoText('app.otherNameText', other.split(/[,;]/).map(function (n) { return (first + ' ' + n.trim()).trim(); }).join(', '));
+  }
+  // dependents from the W-4 carry over to the state form (until the person changes them)
+  var deps = (+getVal('w4.kids') || 0) + (+getVal('w4.otherDeps') || 0);
+  autoText('de4.deps', String(deps)); autoText('it4.deps', String(deps));
+  var fs = getVal('w4.filing'); if (fs) autoRadio('de4fs', 'de4.filing', fs === 'hoh' ? '3' : '1');
+  refreshShows(); stateTotals();
+}
+document.addEventListener('change', function (e) { if (e.target.dataset && /^person\./.test(e.target.dataset.k || '')) autoFill(); });
+document.addEventListener('input', function (e) { if (e.target.dataset && /^person\./.test(e.target.dataset.k || '')) autoFill(); });
+
+// ---- signature pad
+var canvas = $('#sig'), ctx = canvas.getContext('2d'), drawing = false, hasInk = false, last = null;
+var canvasSized = false;
+function sizeCanvas() {
+  var r = canvas.getBoundingClientRect(); if (!r.width) return; canvasSized = true;
+  var dpr = window.devicePixelRatio || 1; canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0b1d4a'; hasInk = false;
+}
+function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+canvas.addEventListener('pointerdown', function (e) { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; hasInk = true; });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { canvas.addEventListener(ev, function () { drawing = false; }); });
+$('#clearSig').onclick = function () { ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false; builtFiles = null; };
+canvas.addEventListener('pointerup', function () { builtFiles = null; });
+function signaturePng() { // trimmed PNG of the drawn signature
+  var w = canvas.width, h = canvas.height, d = ctx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0) return null;
+  var pad = 6, c = document.createElement('canvas'); c.width = x1 - x0 + pad * 2; c.height = y1 - y0 + pad * 2;
+  c.getContext('2d').drawImage(canvas, x0 - pad, y0 - pad, c.width, c.height, 0, 0, c.width, c.height);
+  return WFS.b64ToBytes(c.toDataURL('image/png').split(',')[1]);
+}
+
+// ---- I-9 document uploads (kept in memory only; never stored on the phone)
+var DOCS = { A: [], B: [], C: [] };
+$$('.upz').forEach(function (z) {
+  var slot = z.dataset.slot;
+  z.innerHTML = '<div class="upl"></div><label class="upbtn"><input type="file" accept="image/*,application/pdf" multiple hidden>+ Add photo or PDF</label>';
+  $('input', z).onchange = function (e) {
+    Array.prototype.forEach.call(e.target.files, function (f) {
+      if (f.size > 15 * 1024 * 1024) { $('#docsErr').textContent = f.name + ' is too large (15 MB max).'; return; }
+      DOCS[slot].push(f);
+    });
+    e.target.value = ''; builtFiles = null; $('#navErr').textContent = ''; drawDocs(slot);
+  };
+});
+function drawDocs(slot) {
+  var z = $('.upz[data-slot="' + slot + '"]'), list = $('.upl', z);
+  list.innerHTML = DOCS[slot].map(function (f, i) {
+    var thumb = /^image\//.test(f.type) ? '<img src="' + URL.createObjectURL(f) + '" alt="">' : '<span class="pdfic">PDF</span>';
+    return '<div class="upi">' + thumb + '<span>' + f.name.replace(/[<>&"]/g, '') + '</span><button type="button" data-i="' + i + '">Remove</button></div>';
+  }).join('');
+  $$('button', list).forEach(function (b) { b.onclick = function () { DOCS[slot].splice(+b.dataset.i, 1); builtFiles = null; drawDocs(slot); }; });
+  if (DOCS[slot].length) $('#docsErr').textContent = '';
+}
+function docsMissing() {
+  var c = getVal('docs.choice');
+  if (c === 'A' && !DOCS.A.length) return 'Please add a photo of your List A document.';
+  if (c === 'BC' && !DOCS.B.length) return 'Please add a photo of your List B document.';
+  if (c === 'BC' && !DOCS.C.length) return 'Please add a photo of your List C document.';
+  return '';
+}
+function docFiles() { var c = getVal('docs.choice'); return c === 'A' ? DOCS.A : (c === 'BC' ? DOCS.B.concat(DOCS.C) : []); }
+
+// ---- red * next to every required question
+function markRequired() {
+  $$('[required],[data-req]').forEach(function (el) {
+    var lab = null;
+    if (el.type === 'radio' || el.type === 'checkbox') {
+      if (el.classList.contains('agreeBox')) lab = el.parentElement.querySelector('span');
+      else { var q = el.closest('.q'); lab = q && q.querySelector(':scope > label'); if (!lab) { var c = el.closest('.choices'); lab = c && c.previousElementSibling && c.previousElementSibling.tagName === 'LABEL' ? c.previousElementSibling : null; } }
+    } else lab = el.parentElement && el.parentElement.querySelector(':scope > label');
+    if (lab && !lab.querySelector('.req')) lab.insertAdjacentHTML('beforeend', ' <span class="req">*</span>');
+  });
+}
+
+// ---- step navigation
+var steps = $$('.step').filter(function (s) { return !s.dataset.form || FORMS.indexOf(s.dataset.form) > -1; });
+$$('.step').forEach(function (s) { s.classList.add('hidden'); });
+var cur = 0;
+function render() {
+  steps.forEach(function (s, i) { s.classList.toggle('hidden', i !== cur); });
+  var counted = steps.filter(function (x) { return x.dataset.step !== 'preview' && x.dataset.step !== 'done'; }), real = counted.length;
+  var stp = steps[cur].dataset.step, pos = counted.indexOf(steps[cur]);
+  $('#steps').innerHTML = counted.map(function (s, i) { return '<span class="' + (i <= pos || stp === 'preview' || stp === 'done' ? 'done' : '') + '"></span>'; }).join('');
+  $('#stepname').textContent = pos > -1 ? 'Step ' + (pos + 1) + ' of ' + real + ': ' + steps[cur].dataset.title : (stp === 'preview' ? 'Preview your forms' : '');
+  $('#back').disabled = cur === 0;
+  $('#next').textContent = stp === 'sign' ? 'Submit my forms' : (stp === 'preview' ? 'Looks good - Submit' : 'Next');
+  $('.bar').classList.toggle('hidden', steps[cur].dataset.step === 'done');
+  $('#navErr').textContent = '';
+  autoFill();
+  if (steps[cur].dataset.step === 'sign' && !canvasSized) setTimeout(sizeCanvas, 30);
+  window.scrollTo(0, 0);
+}
+function validStep(sec) {
+  var bad = null;
+  $$('input,select,textarea', sec).forEach(function (el) {
+    if (bad || el.closest('.hidden')) return;
+    if (!el.checkValidity()) bad = el;
+  });
+  if (sec.dataset.step === 'i9') {
+    var s = getVal('i9.status');
+    if (s === '3' && !getVal('i9.lprNumber')) bad = $('[data-k="i9.lprNumber"]');
+    if (s === '4' && (!getVal('i9.docType') || !getVal('i9.docNumber') || (!getVal('i9.authExp') && !getVal('i9.noExp')))) bad = $('[data-k="i9.docNumber"]');
+  }
+  if (!bad && sec.dataset.step === 'statew') {
+    var st = getVal('job.state'), need = st === 'CA' ? ['de4.filing'] : (st === 'OH' ? (getVal('it4.waiver') ? [] : ['it4.district', 'it4.districtNo', 'it4.isDependent', 'it4.joint']) : []);
+    need.forEach(function (k) { if (!bad && !getVal(k)) bad = $('[data-k="' + k + '"]'); });
+  }
+  if (!bad && sec.dataset.step === 'docs' && docsMissing()) { $('#docsErr').textContent = docsMissing(); $('#navErr').textContent = docsMissing(); return false; }
+  if (bad) { bad.scrollIntoView({ block: 'center' }); try { bad.focus(); } catch (e) {} $('#navErr').textContent = 'Please finish the highlighted question.'; bad.style.outline = '2px solid #b3261e'; setTimeout(function () { bad.style.outline = ''; }, 2500); return false; }
+  return true;
+}
+function readyToSign() {
+  var sec = steps[cur];
+  if (!validStep(sec)) return false;
+  if (!hasInk) { $('#signErr').textContent = 'Please draw your signature in the box.'; return false; }
+  if (!getVal('person.ssn')) { goTo('about'); $('#navErr').textContent = 'Please type your Social Security number again.'; var ssn = $('[data-k="person.ssn"]'); ssn.scrollIntoView({ block: 'center' }); ssn.focus(); return false; }
+  var di = steps.map(function (x) { return x.dataset.step; }).indexOf('docs');
+  if (di > -1 && (!getVal('docs.choice') || docsMissing())) { cur = di; render(); $('#navErr').textContent = docsMissing() || 'Please choose how you will provide your I-9 documents.'; return false; }
+  $('#signErr').textContent = '';
+  return true;
+}
+function goTo(step) { cur = steps.map(function (x) { return x.dataset.step; }).indexOf(step); render(); }
+$('#previewBtn').onclick = function () { if (readyToSign()) { goTo('preview'); buildPreview(); } };
+$('#next').onclick = function () {
+  var sec = steps[cur];
+  if (sec.dataset.step === 'sign') { if (readyToSign()) { goTo('done'); submitAll(); } return; }
+  if (!validStep(sec)) return;
+  if (sec.dataset.step === 'preview') {
+    if (!builtFiles) { $('#navErr').textContent = 'Still getting your forms ready...'; return; }
+    goTo('done'); submitAll(); return;
+  }
+  cur++; render();
+};
+// Back from the preview returns to the signing step
+$('#back').onclick = function () { if (steps[cur].dataset.step === 'preview') goTo('sign'); else if (cur > 0) { cur--; render(); } };
+
+
+// ---- autosave: answers are kept on this device until the forms are submitted
+var DRAFT_KEY = 'wfs_draft_v1_' + FORMS.join('-');
+var NO_SAVE = { 'person.ssn': 1 };              // never stored on the phone
+function store() { try { return window.localStorage; } catch (e) { return null; } }
+function saveDraft() {
+  var ls = store(); if (!ls || submitted) return;
+  var vals = {}, seen = {};
+  $$('[data-k]').forEach(function (el) { var k = el.dataset.k; if (seen[k] || NO_SAVE[k]) return; seen[k] = 1; vals[k] = getVal(k); });
+  try { ls.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), step: cur, emp: empCount, vals: vals })); } catch (e) {}
+}
+var saveTimer = null;
+function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400); }
+document.addEventListener('input', queueSave); document.addEventListener('change', queueSave);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveDraft(); });
+window.addEventListener('pagehide', saveDraft);
+function clearDraft() { var ls = store(); if (ls) try { ls.removeItem(DRAFT_KEY); } catch (e) {} }
+function restoreDraft() {
+  var ls = store(); if (!ls) return false;
+  var d; try { d = JSON.parse(ls.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || !d.vals || Date.now() - d.t > 14 * 864e5) return false;
+  while (empCount < (d.emp || 1)) addEmployer();
+  Object.keys(d.vals).forEach(function (k) {
+    var v = d.vals[k], els = $$('[data-k="' + k + '"]'); if (!els.length) return;
+    var t = els[0].type;
+    if (t === 'radio') els.forEach(function (e) { e.checked = (e.value === v); });
+    else if (t === 'checkbox') {
+      if (els.length === 1) els[0].checked = !!v;
+      else els.forEach(function (e) { e.checked = Array.isArray(v) && v.indexOf(e.value) > -1; });
+    } else { els[0].value = v; if (v) els[0].dataset.edited = '1'; }
+  });
+  var signIdx = steps.map(function (s) { return s.dataset.step; }).indexOf('sign');
+  cur = Math.max(0, Math.min(d.step || 0, signIdx));
+  // the SSN lives on the first step, so send them there if it's past that step
+  $('#restored').classList.remove('hidden');
+  return true;
+}
+$('#startOver').onclick = function () { clearDraft(); location.reload(); };
+var submitted = false;
+
+// ---- build the PDFs (used for both the preview and the submit)
+var builtFiles = null, tplCache = null;
+document.addEventListener('input', function () { if (steps[cur] && steps[cur].dataset.step !== 'preview') builtFiles = null; });
+document.addEventListener('change', function () { if (steps[cur] && steps[cur].dataset.step !== 'preview') builtFiles = null; });
+var LABELS = { application: 'Application', w4: 'W-4', de4: 'California DE 4', it4: 'Ohio IT 4', i9: 'I-9', iddocs: 'I-9 documents' };
+async function buildFiles(status) {
+  var d = collect(), sig = signaturePng();
+  status('Getting the blank forms...');
+  var sk = stateKey(), want = FORMS.concat(sk ? [sk] : []);
+  if (!tplCache || tplCache._for !== want.join(',')) { tplCache = await server('getTemplates', want); tplCache._for = want.join(','); }
+  var tpl = tplCache, files = [];
+  if (FORMS.indexOf('application') > -1) { status('Filling in the application...'); files.push({ key: 'application', bytes: await WFS.fillApplication(WFS.b64ToBytes(tpl.application), d, sig) }); }
+  if (FORMS.indexOf('w4') > -1) { status('Filling in the W-4...'); files.push({ key: 'w4', bytes: await WFS.fillW4(WFS.b64ToBytes(tpl.w4), d, sig, tpl.employer) }); }
+  if (sk === 'de4') { status('Filling in the DE 4...'); files.push({ key: 'de4', bytes: await WFS.fillDE4(WFS.b64ToBytes(tpl.de4), d, sig, tpl.employer) }); }
+  if (sk === 'it4') { status('Filling in the IT 4...'); files.push({ key: 'it4', bytes: await WFS.fillIT4(WFS.b64ToBytes(tpl.it4), d, sig) }); }
+  if (FORMS.indexOf('i9') > -1) { status('Filling in the I-9...'); files.push({ key: 'i9', bytes: await WFS.fillI9(WFS.b64ToBytes(tpl.i9), d, sig, tpl.employer) }); }
+  if (FORMS.indexOf('i9') > -1 && docFiles().length) { status('Adding your document photos...'); files.push({ key: 'iddocs', bytes: await WFS.filesToPdf(docFiles(), false) }); }
+  return { d: d, files: files };
+}
+
+// ---- preview: draw each page of the finished PDFs (pdf.js)
+var pdfReady = (async function () {
+  if (!window.pdfjsLib) return null;
+  var W = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try { var src = await (await fetch(W)).text(); pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); }
+  catch (e) { pdfjsLib.GlobalWorkerOptions.workerSrc = W; }
+  return pdfjsLib;
+})();
+async function buildPreview() {
+  var box = $('#pvPages'); box.innerHTML = ''; $('#pvTabs').innerHTML = '';
+  try {
+    if (!builtFiles) builtFiles = await buildFiles(function (t) { $('#pvStatus').textContent = t; });
+    var files = builtFiles.files;
+    // jump buttons: one per form
+    $('#pvTabs').innerHTML = files.map(function (f, i) {
+      return '<label onclick="document.getElementById(\'pv_' + f.key + '\').scrollIntoView({behavior:\'smooth\'})">' + (i + 1) + '. ' + LABELS[f.key] + '</label>';
+    }).join('');
+    var lib = await pdfReady;
+    if (!lib) { $('#pvStatus').textContent = 'Preview is not available on this device, but your forms are ready. Press Submit.'; return; }
+    $('#pvStatus').innerHTML = '<b>You have ' + files.length + ' items to check.</b> Scroll down to see all of them, or tap a form name to jump to it.';
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i], url = URL.createObjectURL(new Blob([f.bytes], { type: 'application/pdf' }));
+      var sec = document.createElement('div'); sec.id = 'pv_' + f.key; sec.style.cssText = 'scroll-margin-top:12px;margin:18px 0 6px';
+      sec.innerHTML = '<h3 style="margin:0 0 4px">' + (i + 1) + ' of ' + files.length + ': ' + LABELS[f.key] + '</h3><p class="hint" style="margin:0 0 8px"><span class="pvCount">Loading...</span> <a href="' + url + '" target="_blank" rel="noopener">Open full size</a> to zoom in.</p>';
+      box.appendChild(sec);
+      var doc = await lib.getDocument({ data: f.bytes.slice(), standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/' }).promise;
+      $('.pvCount', sec).textContent = doc.numPages + ' page' + (doc.numPages > 1 ? 's' : '') + '.';
+      for (var p = 1; p <= doc.numPages; p++) {
+        var page = await doc.getPage(p), w = Math.min(box.clientWidth || 700, 900), dpr = window.devicePixelRatio || 1;
+        var vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: (w / vp0.width) * dpr });
+        var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+        c.style.cssText = 'width:100%;border:1px solid #d6dde5;border-radius:6px;margin:0 0 10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)';
+        sec.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp, annotationMode: lib.AnnotationMode.ENABLE }).promise;
+      }
+    }
+    var end = document.createElement('p'); end.className = 'hint'; end.innerHTML = '<b>That\'s all ' + files.length + ' items.</b> Everything look right? Press <b>Looks good - Submit</b>.'; box.appendChild(end);
+  } catch (e) { console.error(e); $('#pvStatus').textContent = 'Could not show the preview: ' + (e.message || e) + '. You can still submit.'; }
+}
+
+// ---- submit
+var lastResult = null;
+async function submitAll() {
+  $('#working').classList.remove('hidden'); $('#finished').classList.add('hidden'); $('#failed').classList.add('hidden');
+  try {
+    if (!builtFiles) builtFiles = await buildFiles(function (t) { $('#progress').textContent = t; });
+    var d = builtFiles.d, files = builtFiles.files;
+    $('#progress').textContent = 'Sending to HR...';
+    var info = { last: d.person.last, first: d.person.first, email: d.person.email, position: d.app.position || '', type: 'New employee (online)', typedName: d.sign.typedName, userAgent: navigator.userAgent };
+    var pk = await server('startPacket', info);
+    var saved = [];
+    for (var i = 0; i < files.length; i++) {
+      $('#progress').textContent = 'Sending form ' + (i + 1) + ' of ' + files.length + '...';
+      saved.push(await server('saveFile', pk.token, files[i].key, WFS.bytesToB64(files[i].bytes), ''));
+    }
+    await server('finishPacket', pk.token, saved);
+    lastSaved = { folder: (d.person.last + ', ' + d.person.first).replace(/[\\/:*?"<>|#%]/g, '').trim(), files: files.map(function (f, i) { return { name: (saved[i] && saved[i].name) || (f.key + '.pdf'), bytes: f.bytes }; }) };
+    submitted = true; clearDraft();
+    $('#working').classList.add('hidden'); $('#finished').classList.remove('hidden');
+  } catch (e) {
+    console.error(e);
+    $('#working').classList.add('hidden'); $('#failed').classList.remove('hidden');
+    $('#failMsg').textContent = (e && e.message) ? e.message : String(e);
+  }
+}
+$('#retry').onclick = submitAll;
+var lastSaved = null;
+$('#zipBtn').onclick = async function () {
+  if (!lastSaved) return;
+  try {
+    var zip = new JSZip(), dir = zip.folder(lastSaved.folder);
+    lastSaved.files.forEach(function (f) { dir.file(f.name, f.bytes); });
+    var blob = await zip.generateAsync({ type: 'blob' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = lastSaved.folder + ' - WFS forms.zip'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  } catch (e) { console.error(e); $('#zipNote').textContent = 'Sorry, the download did not work on this device.'; }
+};
+
+// ---- logo: Ohio hires see the Workforce Solution of Ohio logo
+function setLogo() { var oh = getVal('job.state') === 'OH', img = $('#logo'); img.src = WFS_LOGOS[oh ? 'oh' : 'ca']; img.alt = oh ? 'Workforce Solution of Ohio LLC' : 'Workforce Solution LLC'; }
+document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.k === 'job.state') setLogo(); });
+
+// ---- language: first question; the header buttons switch it any time
+function applyLang(l) { I18N.set(l); var r = $('[data-k="lang"][value="' + l + '"]'); if (r && !r.checked) { r.checked = true; queueSave(); } }
+document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.k === 'lang') I18N.set(e.target.value); });
+$$('.langtog button').forEach(function (b) { b.onclick = function () { applyLang(b.dataset.lang); }; });
+restoreDraft(); setLogo(); drawAgreements(); markRequired(); if (getVal('lang')) I18N.set(getVal('lang')); document.body.classList.toggle('ca', getVal('job.state') === 'CA'); render(); refreshShows();
+</script>
+</body>
+</html>
